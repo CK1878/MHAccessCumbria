@@ -1,10 +1,11 @@
 /* Interactive Tool & Database Content Styles */
 .tool-section {
   display: none; /* Controlled by navigation JS */
-  background: #FFFFFF;
-  padding: 24px;
-  border-radius: 8px;
-  box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+  background: #FFFDF9;
+  padding: 26px;
+  border-radius: 18px;
+  border: 1px solid #E7DFD3;
+  box-shadow: 0 8px 24px rgba(27, 42, 58, 0.06);
   margin-top: 20px;
 }
 
@@ -17,12 +18,12 @@
   color: var(--navy-dark);
   margin-bottom: 8px;
   border-bottom: 2px solid var(--terracotta);
-  padding-bottom: 6px;
+  padding-bottom: 8px;
 }
 
 .section-desc {
   color: var(--text-muted);
-  font-size: 0.9rem;
+  font-size: 0.92rem;
   margin-bottom: 20px;
 }
 
@@ -35,10 +36,18 @@
 }
 
 .stop-card {
-  background: var(--bg-light);
+  background: #FAF6F0;
+  border: 1px solid #EAE2D6;
   border-left: 4px solid var(--terracotta);
-  padding: 16px;
-  border-radius: 4px;
+  padding: 16px 18px;
+  border-radius: 14px;
+  box-shadow: 0 4px 12px rgba(27, 42, 58, 0.04);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.stop-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 18px rgba(27, 42, 58, 0.07);
 }
 
 .stop-card h4 {
@@ -55,7 +64,7 @@
 .fizz-slider {
   width: 100%;
   height: 12px;
-  border-radius: 6px;
+  border-radius: 999px;
   outline: none;
   background: linear-gradient(to right, #4CAF50, #FFEB3B, #FF9800, #F44336);
   appearance: none;
@@ -64,57 +73,77 @@
 
 .fizz-output {
   margin-top: 16px;
-  padding: 16px;
-  border-radius: 6px;
-  background: #F0F4F8;
+  padding: 16px 18px;
+  border-radius: 14px;
+  background: #FAF6F0;
+  border: 1px solid #E7DFD3;
   font-weight: 600;
   color: var(--navy-dark);
+  box-shadow: 0 4px 12px rgba(27, 42, 58, 0.04);
 }
 
 /* Resource Filter & Cards */
 .search-box {
   width: 100%;
-  padding: 10px 14px;
-  border: 1px solid #CED4DA;
-  border-radius: 6px;
+  padding: 11px 16px;
+  border: 1px solid #E2D9CB;
+  border-radius: 12px;
   font-size: 0.95rem;
   margin-bottom: 16px;
+  background: #FFFFFF;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.search-box:focus {
+  outline: none;
+  border-color: var(--terracotta);
+  box-shadow: 0 0 0 3px rgba(222, 107, 72, 0.16);
 }
 
 .resource-list {
   display: flex;
   flex-direction: column;
-  gap: 12px;
+  gap: 14px;
 }
 
 .resource-card {
-  border: 1px solid #E9ECEF;
-  border-radius: 6px;
-  padding: 14px;
-  background: #FFFFFF;
+  border: 1px solid #E7DFD3;
+  border-radius: 16px;
+  padding: 16px 18px;
+  background: #FFFDF9;
+  box-shadow: 0 4px 14px rgba(27, 42, 58, 0.05);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.resource-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 9px 22px rgba(27, 42, 58, 0.08);
 }
 
 .resource-card h4 {
   color: var(--navy-dark);
+  margin-bottom: 6px;
 }
 
 .resource-tag {
   display: inline-block;
-  background: #E0E8F0;
+  background: #F1ECE4;
   color: var(--navy-dark);
   font-size: 0.75rem;
-  padding: 2px 8px;
-  border-radius: 4px;
-  margin-top: 6px;
+  padding: 3px 10px;
+  border-radius: 999px;
+  margin-top: 8px;
   font-weight: 600;
 }
+
 /* Interactive Map Container */
 #map {
   width: 100%;
   height: 350px;
-  border-radius: 8px;
+  border-radius: 16px;
   margin: 16px 0;
-  border: 1px solid #CED4DA;
+  border: 1px solid #E7DFD3;
+  box-shadow: 0 4px 14px rgba(27, 42, 58, 0.05);
   z-index: 1;
 }
 
@@ -127,18 +156,24 @@
 }
 
 .filter-btn {
-  background: #E0E8F0;
+  background: #F1ECE4;
   color: var(--navy-dark);
-  border: none;
-  padding: 6px 12px;
-  border-radius: 4px;
+  border: 1px solid #E2D9CB;
+  padding: 7px 14px;
+  border-radius: 999px;
   font-size: 0.85rem;
   font-weight: 600;
   cursor: pointer;
-  transition: background 0.2s;
+  transition: background-color 0.2s ease, color 0.2s ease, transform 0.15s ease;
 }
 
-.filter-btn:hover, .filter-btn.active {
+.filter-btn:hover {
+  background: #E8E0D4;
+  transform: translateY(-1px);
+}
+
+.filter-btn.active {
   background: var(--terracotta);
+  border-color: var(--terracotta);
   color: #FFFFFF;
 }
