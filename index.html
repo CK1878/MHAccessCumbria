@@ -141,8 +141,8 @@
         .tab-btn {
             background: none;
             border: none;
-            padding: 1rem 1.2rem;
-            font-size: 0.92rem;
+            padding: 1rem 1.15rem;
+            font-size: 0.9rem;
             font-weight: 600;
             color: var(--text-muted);
             cursor: pointer;
@@ -223,6 +223,114 @@
             font-size: 0.88rem;
             margin-top: 1.25rem;
             color: var(--brand-dark-navy);
+        }
+
+        /* First-Time Visit Guides */
+        .visit-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 1.25rem;
+            margin-top: 1rem;
+        }
+
+        .visit-card {
+            background: #FAF9F6;
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            padding: 1.2rem;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .visit-card h3 {
+            margin: 0 0 0.4rem 0;
+            color: var(--brand-dark-navy);
+            font-size: 1.08rem;
+        }
+
+        .visit-points {
+            margin: 0.6rem 0 1rem 0;
+            padding-left: 1.15rem;
+            font-size: 0.88rem;
+            color: var(--text-dark);
+        }
+
+        .visit-points li {
+            margin-bottom: 0.35rem;
+        }
+
+        /* Sensory Grounding Launcher Cards */
+        .sensory-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
+            gap: 1.25rem;
+            margin-top: 1rem;
+        }
+
+        .sensory-card {
+            background: #FAF9F6;
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            padding: 1.25rem;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .sensory-card h3 {
+            margin: 0 0 0.35rem 0;
+            color: var(--brand-dark-navy);
+            font-size: 1.1rem;
+        }
+
+        .sensory-card p {
+            margin: 0 0 1rem 0;
+            font-size: 0.88rem;
+            color: var(--text-muted);
+        }
+
+        /* Fullscreen Mobile-Safe Sensory Overlay */
+        .sensory-modal {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: #070d14;
+            z-index: 3000;
+            flex-direction: column;
+        }
+
+        .sensory-modal.active {
+            display: flex;
+        }
+
+        .sensory-modal-bar {
+            position: absolute;
+            bottom: 18px;
+            right: 18px;
+            z-index: 3010;
+            display: flex;
+            gap: 0.5rem;
+        }
+
+        .btn-exit-sensory {
+            background: rgba(20, 30, 42, 0.86);
+            color: #ffffff;
+            border: 1px solid rgba(255, 255, 255, 0.28);
+            padding: 0.65rem 1.15rem;
+            border-radius: 999px;
+            font-size: 0.88rem;
+            font-weight: 700;
+            cursor: pointer;
+            backdrop-filter: blur(8px);
+            -webkit-backdrop-filter: blur(8px);
+        }
+
+        .sensory-frame {
+            width: 100%;
+            height: 100%;
+            border: none;
+            flex: 1;
         }
 
         /* Filter Controls */
@@ -384,7 +492,7 @@
         .print-saved-resources { display: none; }
 
         @media print {
-            header, .top-bar, .tab-nav-wrapper, .urgent-bar, #map, .filter-controls, .no-print, .btn, #tab-dashboard { display: none !important; }
+            header, .top-bar, .tab-nav-wrapper, .urgent-bar, #map, .filter-controls, .no-print, .btn, #tab-dashboard, #tab-visits, #tab-sensory, .sensory-modal { display: none !important; }
             body { background: white; }
             .container { max-width: 100%; padding: 0; }
             .tab-content { display: block !important; margin-bottom: 1.5rem; }
@@ -404,7 +512,7 @@
     <div class="top-bar">
         <div>• Peer-Designed • Self-Directed • Strengths-Based</div>
         <div class="top-bar-links">
-            <a onclick="switchTab('dashboard')">About WRAP</a>
+            <a onclick="switchTab('dashboard')">Home & About</a>
             <a onclick="switchTab('directory')">Community Directory</a>
             <a onclick="exportPDF()" style="color: var(--brand-terracotta); font-weight:700;">[Print / Save PDF Plan]</a>
         </div>
@@ -427,10 +535,11 @@
         <div class="tab-nav">
             <button class="tab-btn active" data-tab="dashboard" onclick="switchTab('dashboard')">Home & About</button>
             <button class="tab-btn" data-tab="directory" onclick="switchTab('directory')">Community Directory & Map</button>
+            <button class="tab-btn" data-tab="visits" onclick="switchTab('visits')">First-Time Visits</button>
             <button class="tab-btn" data-tab="toolbox" onclick="switchTab('toolbox')">Wellness Toolbox</button>
-            <button class="tab-btn" data-tab="stopp" onclick="switchTab('stopp')">STOPP Skill</button>
-            <button class="tab-btn" data-tab="fizz" onclick="switchTab('fizz')">Distress Intensity Gauge</button>
+            <button class="tab-btn" data-tab="stopp" onclick="switchTab('stopp')">STOPP & Distress Gauge</button>
             <button class="tab-btn" data-tab="maintenance" onclick="switchTab('maintenance')">Daily Maintenance Plan</button>
+            <button class="tab-btn" data-tab="sensory" onclick="switchTab('sensory')">Calm & Grounding</button>
         </div>
     </div>
 
@@ -475,10 +584,10 @@
 
                     <div class="dash-card">
                         <div>
-                            <h3>3. Grounding & Early Signs</h3>
-                            <p>Use the STOPP skill and Distress Intensity Gauge to spot early warning signs and decide your next step before things escalate.</p>
+                            <h3>3. Grounding & Calm Spaces</h3>
+                            <p>Preview what a first visit looks like or open simple sensory grounding activities when your mind needs a quiet reset.</p>
                         </div>
-                        <button class="btn btn-outline" onclick="switchTab('fizz')">Open Distress Gauge</button>
+                        <button class="btn btn-outline" onclick="switchTab('sensory')">Open Calm & Grounding</button>
                     </div>
                 </div>
 
@@ -541,6 +650,63 @@
             </div>
         </div>
 
+        <!-- FIRST-TIME VISITS / WHAT TO EXPECT -->
+        <div id="tab-visits" class="tab-content">
+            <div class="wrap-panel">
+                <h2>First-Time Visits: What to Expect</h2>
+                <p>Walking into a new building or group for the first time can bring a spike of anxiety. These quick guides set out what usually happens on arrival so there are fewer surprises.</p>
+
+                <div class="visit-grid">
+                    <div class="visit-card">
+                        <div>
+                            <span class="category-tag">Workshops & Practical</span>
+                            <h3>Men's Sheds & Community Sheds</h3>
+                            <ul class="visit-points">
+                                <li><strong>No pressure to chat:</strong> You can sit with a brew, watch, or focus on a small task at your own pace.</li>
+                                <li><strong>No prior skills needed:</strong> Sheds welcome beginners as well as people with hands-on trade or DIY experience.</li>
+                                <li><strong>Easy exit:</strong> You stay for as long or as little as feels comfortable on the day.</li>
+                            </ul>
+                        </div>
+                        <div style="display:flex; gap:0.5rem; flex-wrap:wrap;">
+                            <a href="https://menssheds.org.uk/find-a-shed/" target="_blank" class="btn btn-primary" style="flex:1;">UK Men's Sheds Guide</a>
+                            <button class="btn btn-outline" onclick="openDirectoryCategory('sheds')">View Local Sheds</button>
+                        </div>
+                    </div>
+
+                    <div class="visit-card">
+                        <div>
+                            <span class="category-tag">Peer & Wellbeing Hubs</span>
+                            <h3>Peer Hubs & Recovery Spaces (e.g. Hope Haven)</h3>
+                            <ul class="visit-points">
+                                <li><strong>Welcoming reception:</strong> Greeted by peers or support staff who understand lived experience rather than judging.</li>
+                                <li><strong>Quiet options:</strong> Spaces are set up for calm conversation, information, or simply taking five minutes to breathe.</li>
+                                <li><strong>Bring a friend or supporter:</strong> You do not have to walk in alone if having someone alongside helps.</li>
+                            </ul>
+                        </div>
+                        <div style="display:flex; gap:0.5rem; flex-wrap:wrap;">
+                            <button class="btn btn-terracotta" style="flex:1;" onclick="openDirectoryCategory('talking')">View Talking & Peer Support</button>
+                        </div>
+                    </div>
+
+                    <div class="visit-card">
+                        <div>
+                            <span class="category-tag">Low-Pressure Activity</span>
+                            <h3>Walking Football, Choirs & Repair Cafés</h3>
+                            <ul class="visit-points">
+                                <li><strong>Shared focus:</strong> Doing something with your hands, feet, or voice takes the spotlight off small talk.</li>
+                                <li><strong>Beginner friendly:</strong> Slow pace, no auditions or fitness tests—just turning up to see how it feels.</li>
+                                <li><strong>Tip for first visits:</strong> Arrive a few minutes early or message ahead if you want to know who to look for at the door.</li>
+                            </ul>
+                        </div>
+                        <div style="display:flex; gap:0.5rem; flex-wrap:wrap;">
+                            <button class="btn btn-outline" style="flex:1;" onclick="openDirectoryCategory('fitness')">Fitness & Sport</button>
+                            <button class="btn btn-outline" style="flex:1;" onclick="openDirectoryCategory('repair')">Repair & Woodcraft</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
         <!-- TOOLBOX -->
         <div id="tab-toolbox" class="tab-content">
             <div class="wrap-panel">
@@ -554,7 +720,7 @@
             </div>
         </div>
 
-        <!-- STOPP SKILL -->
+        <!-- STOPP SKILL & DISTRESS GAUGE -->
         <div id="tab-stopp" class="tab-content">
             <div class="wrap-panel">
                 <h2>The STOPP Grounding Skill</h2>
@@ -582,10 +748,7 @@
                     </div>
                 </div>
             </div>
-        </div>
 
-        <!-- DISTRESS GAUGE -->
-        <div id="tab-fizz" class="tab-content">
             <div class="wrap-panel">
                 <h2>Distress Intensity Gauge</h2>
                 <p>Track your distress levels and establish personal action steps for early warning signs.</p>
@@ -594,6 +757,9 @@
                     <div class="fizz-gauge"></div>
                     <div class="fizz-readout">Current Level: <span id="fizzVal">1</span>/10 - <span id="fizzStatus">Calm & Balanced</span></div>
                     <input type="range" id="fizzRange" min="1" max="10" value="1" style="width:100%" oninput="updateFizz(this.value)">
+                    <div style="margin-top: 0.85rem; display: flex; justify-content: flex-end;">
+                        <button class="btn btn-outline" onclick="switchTab('sensory')">Need a quick sensory reset? Open Calm & Grounding →</button>
+                    </div>
                 </div>
 
                 <div style="margin-top: 1rem;">
@@ -624,7 +790,1580 @@
             </div>
         </div>
 
+        <!-- CALM & GROUNDING SENSORY SPACE -->
+        <div id="tab-sensory" class="tab-content">
+            <div class="wrap-panel">
+                <h2>Calm & Grounding Sensory Space</h2>
+                <p>Simple, low-pressure visual and sound activities designed for mobile or desktop when you want a gentle distraction or grounding break. No timers, scores, or "game over" states.</p>
+
+                <div class="sensory-grid">
+                    <div class="sensory-card">
+                        <div>
+                            <span class="category-tag">Water & Chimes</span>
+                            <h3>Rippling Rain Pond</h3>
+                            <p>Tap water for soft pentatonic chimes, tap stones for warm chords, or toggle gentle rain and fireflies.</p>
+                        </div>
+                        <button class="btn btn-primary" onclick="openSensoryGame('pond')">Launch Pond Space</button>
+                    </div>
+
+                    <div class="sensory-card">
+                        <div>
+                            <span class="category-tag">Touch & Texture</span>
+                            <h3>Zen Sand & Pebble Garden</h3>
+                            <p>Drag across sand with a 3-tine rake or single stylus, move stones into place, and cycle calm sand tones.</p>
+                        </div>
+                        <button class="btn btn-primary" onclick="openSensoryGame('sand')">Launch Sand Garden</button>
+                    </div>
+
+                    <div class="sensory-card">
+                        <div>
+                            <span class="category-tag">Gentle Float</span>
+                            <h3>Glowing Lantern Drift</h3>
+                            <p>Hold to gently lift a paper lantern through twilight skies, gather drifting light sparks, or turn on night breeze.</p>
+                        </div>
+                        <button class="btn btn-primary" onclick="openSensoryGame('lantern')">Launch Lantern Drift</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
     </div>
+
+    <!-- Fullscreen Sensory Overlay -->
+    <div id="sensoryModal" class="sensory-modal" role="dialog" aria-modal="true" aria-label="Sensory Grounding Activity">
+        <div class="sensory-modal-bar">
+            <button class="btn-exit-sensory" onclick="closeSensoryGame()">✕ Back to WRAP</button>
+        </div>
+        <iframe id="sensoryFrame" class="sensory-frame" title="Sensory Grounding Activity"></iframe>
+    </div>
+
+    <!-- Embedded Sensory Game Templates -->
+    <template id="tpl-pond">
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#0a1219" />
+  <title>Rippling Rain Pond — Calming Sensory Space</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+      user-select: none;
+      -webkit-user-select: none;
+    }
+
+    html, body {
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      background-color: #0a1219;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      color: #d8e6e2;
+      touch-action: none;
+    }
+
+    canvas {
+      display: block;
+      width: 100%;
+      height: 100%;
+      cursor: pointer;
+    }
+
+    .hud {
+      position: fixed;
+      top: 16px;
+      left: 16px;
+      right: 16px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      pointer-events: none;
+      z-index: 10;
+    }
+
+    .pill-group {
+      display: flex;
+      gap: 8px;
+      pointer-events: auto;
+    }
+
+    button {
+      background: rgba(16, 28, 38, 0.74);
+      border: 1px solid rgba(170, 210, 204, 0.24);
+      color: #d6e8e4;
+      padding: 8px 14px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      letter-spacing: 0.02em;
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      cursor: pointer;
+      transition: background 0.2s ease, border-color 0.2s ease, transform 0.1s ease;
+    }
+
+    button:active { transform: scale(0.95); }
+
+    button.active {
+      background: rgba(74, 142, 132, 0.36);
+      border-color: rgba(164, 224, 214, 0.6);
+      color: #ffffff;
+    }
+
+    .hint {
+      position: fixed;
+      bottom: 64px;
+      left: 50%;
+      transform: translateX(-50%);
+      font-size: 0.9rem;
+      color: rgba(214, 232, 228, 0.68);
+      letter-spacing: 0.03em;
+      pointer-events: none;
+      text-align: center;
+      transition: opacity 1.2s ease;
+      white-space: nowrap;
+    }
+
+    .hint.hidden { opacity: 0; }
+  </style>
+</head>
+<body>
+  <div class="hud">
+    <div class="pill-group">
+      <button id="rainToggle" aria-pressed="false">Gentle Rain: Off</button>
+    </div>
+    <div class="pill-group">
+      <button id="soundToggle" class="active" aria-pressed="true">Sound: On</button>
+      <button id="stonesBtn">New Stones</button>
+    </div>
+  </div>
+
+  <div id="hint" class="hint">Tap water for chimes • Tap stones for warm chords</div>
+  <canvas id="pond"></canvas>
+
+  <script>
+    (() => {
+      const canvas = document.getElementById('pond');
+      const ctx = canvas.getContext('2d');
+      const rainToggle = document.getElementById('rainToggle');
+      const soundToggle = document.getElementById('soundToggle');
+      const stonesBtn = document.getElementById('stonesBtn');
+      const hintEl = document.getElementById('hint');
+
+      let width = 0;
+      let height = 0;
+      let dpr = Math.min(window.devicePixelRatio || 1, 2);
+
+      let soundEnabled = true;
+      let rainEnabled = false;
+      let hasInteracted = false;
+
+      const ripples = [];
+      const stones = [];
+      const sparkles = [];
+      const fireflies = [];
+      const rainDrops = [];
+
+      const NOTE_PALETTE = [
+        { freq: 261.63, rgb: '130, 212, 198' },
+        { freq: 293.66, rgb: '152, 216, 178' },
+        { freq: 329.63, rgb: '226, 194, 134' },
+        { freq: 392.00, rgb: '219, 166, 178' },
+        { freq: 440.00, rgb: '176, 174, 224' },
+        { freq: 523.25, rgb: '136, 206, 222' },
+        { freq: 587.33, rgb: '164, 224, 196' },
+        { freq: 659.25, rgb: '235, 204, 150' },
+        { freq: 783.99, rgb: '224, 182, 206' }
+      ];
+
+      const STONE_THEMES = [
+        { base: [44, 58, 64], highlight: [78, 102, 108], glow: '140, 218, 204' },
+        { base: [56, 52, 46], highlight: [96, 86, 72], glow: '232, 196, 136' },
+        { base: [42, 58, 52], highlight: [74, 104, 92], glow: '158, 222, 184' }
+      ];
+      let currentThemeIdx = 0;
+
+      let audioCtx = null;
+      let rainGainNode = null;
+
+      function initAudio() {
+        if (!audioCtx) {
+          const AudioContext = window.AudioContext || window.webkitAudioContext;
+          audioCtx = new AudioContext();
+        }
+        if (audioCtx.state === 'suspended') audioCtx.resume();
+      }
+
+      function playWaterChime(noteIndex, intensity = 1) {
+        if (!soundEnabled) return;
+        initAudio();
+        if (!audioCtx) return;
+
+        const now = audioCtx.currentTime;
+        const freq = NOTE_PALETTE[noteIndex].freq;
+
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.type = 'sine';
+        osc.frequency.setValueAtTime(freq, now);
+
+        const overtone = audioCtx.createOscillator();
+        const overtoneGain = audioCtx.createGain();
+        overtone.type = 'triangle';
+        overtone.frequency.setValueAtTime(freq * 2, now);
+
+        const peakGain = 0.085 * Math.min(1, Math.max(0.25, intensity));
+
+        gain.gain.setValueAtTime(0.0001, now);
+        gain.gain.exponentialRampToValueAtTime(peakGain, now + 0.025);
+        gain.gain.exponentialRampToValueAtTime(0.0001, now + 2.3);
+
+        overtoneGain.gain.setValueAtTime(0.0001, now);
+        overtoneGain.gain.exponentialRampToValueAtTime(peakGain * 0.2, now + 0.015);
+        overtoneGain.gain.exponentialRampToValueAtTime(0.0001, now + 1.0);
+
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+        overtone.connect(overtoneGain);
+        overtoneGain.connect(audioCtx.destination);
+
+        osc.start(now);
+        overtone.start(now);
+        osc.stop(now + 2.4);
+        overtone.stop(now + 1.1);
+      }
+
+      function playStoneChord(rootFreq) {
+        if (!soundEnabled) return;
+        initAudio();
+        if (!audioCtx) return;
+
+        const now = audioCtx.currentTime;
+        const freqs = [rootFreq * 0.5, rootFreq * 0.75];
+
+        freqs.forEach((f, i) => {
+          const osc = audioCtx.createOscillator();
+          const gain = audioCtx.createGain();
+          osc.type = i === 0 ? 'sine' : 'triangle';
+          osc.frequency.setValueAtTime(f, now);
+
+          gain.gain.setValueAtTime(0.0001, now);
+          gain.gain.exponentialRampToValueAtTime(i === 0 ? 0.11 : 0.045, now + 0.02);
+          gain.gain.exponentialRampToValueAtTime(0.0001, now + 1.8);
+
+          osc.connect(gain);
+          gain.connect(audioCtx.destination);
+          osc.start(now);
+          osc.stop(now + 1.9);
+        });
+      }
+
+      function setupRainNoise() {
+        initAudio();
+        if (!audioCtx || rainGainNode) return;
+
+        const bufferSize = audioCtx.sampleRate * 2;
+        const buffer = audioCtx.createBuffer(1, bufferSize, audioCtx.sampleRate);
+        const output = buffer.getChannelData(0);
+        let b0 = 0, b1 = 0, b2 = 0;
+
+        for (let i = 0; i < bufferSize; i++) {
+          const white = Math.random() * 2 - 1;
+          b0 = 0.99765 * b0 + white * 0.0990460;
+          b1 = 0.96300 * b1 + white * 0.2965164;
+          b2 = 0.57000 * b2 + white * 1.0526913;
+          output[i] = (b0 + b1 + b2 + white * 0.1848) * 0.08;
+        }
+
+        const source = audioCtx.createBufferSource();
+        source.buffer = buffer;
+        source.loop = true;
+
+        const filter = audioCtx.createBiquadFilter();
+        filter.type = 'lowpass';
+        filter.frequency.value = 650;
+
+        rainGainNode = audioCtx.createGain();
+        rainGainNode.gain.value = 0.0001;
+
+        source.connect(filter);
+        filter.connect(rainGainNode);
+        rainGainNode.connect(audioCtx.destination);
+        source.start();
+      }
+
+      function updateRainAudio() {
+        if (!soundEnabled || !rainEnabled) {
+          if (rainGainNode && audioCtx) rainGainNode.gain.setTargetAtTime(0.0001, audioCtx.currentTime, 0.4);
+          return;
+        }
+        setupRainNoise();
+        if (rainGainNode && audioCtx) rainGainNode.gain.setTargetAtTime(0.16, audioCtx.currentTime, 0.6);
+      }
+
+      function triggerHaptic(ms = 12) {
+        if (typeof navigator !== 'undefined' && 'vibrate' in navigator) {
+          try { navigator.vibrate(ms); } catch (_) {}
+        }
+      }
+
+      function resize() {
+        width = window.innerWidth;
+        height = window.innerHeight;
+        dpr = Math.min(window.devicePixelRatio || 1, 2);
+
+        canvas.width = Math.floor(width * dpr);
+        canvas.height = Math.floor(height * dpr);
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+        if (stones.length === 0) generateStones();
+      }
+
+      function generateStones() {
+        stones.length = 0;
+        const count = width < 600 ? 4 : 6;
+        const margin = 75;
+
+        for (let i = 0; i < count; i++) {
+          let attempts = 0;
+          while (attempts < 45) {
+            attempts++;
+            const radius = 24 + Math.random() * 24;
+            const x = margin + Math.random() * (width - margin * 2);
+            const y = margin + 45 + Math.random() * (height - margin * 2 - 45);
+
+            const overlaps = stones.some((s) => Math.hypot(s.x - x, s.y - y) < s.radius + radius + 58);
+            if (!overlaps) {
+              const points = [];
+              const segments = 14;
+              for (let j = 0; j < segments; j++) {
+                const angle = (j / segments) * Math.PI * 2;
+                const wobble = 0.88 + Math.sin(j * 2.3 + i) * 0.08 + Math.random() * 0.05;
+                points.push({ x: Math.cos(angle) * radius * wobble, y: Math.sin(angle) * radius * wobble * 0.85 });
+              }
+              const theme = STONE_THEMES[(i + currentThemeIdx) % STONE_THEMES.length];
+              const noteIdx = Math.min(NOTE_PALETTE.length - 1, Math.floor((x / Math.max(1, width)) * NOTE_PALETTE.length));
+              stones.push({ x, y, radius, points, theme, noteIdx, glowAlpha: 0, pulseScale: 1 });
+              break;
+            }
+          }
+        }
+      }
+
+      function initFireflies() {
+        fireflies.length = 0;
+        const moteColors = ['235, 215, 155', '165, 228, 205', '225, 185, 205'];
+        for (let i = 0; i < 16; i++) {
+          fireflies.push({
+            x: Math.random() * width,
+            y: Math.random() * height,
+            vx: (Math.random() - 0.5) * 0.28,
+            vy: (Math.random() - 0.5) * 0.28,
+            phase: Math.random() * Math.PI * 2,
+            size: 1.6 + Math.random() * 1.8,
+            rgb: moteColors[i % moteColors.length]
+          });
+        }
+      }
+
+      function spawnSparkles(x, y, rgb, count = 6) {
+        for (let i = 0; i < count; i++) {
+          const angle = Math.random() * Math.PI * 2;
+          const speed = 0.35 + Math.random() * 0.9;
+          sparkles.push({ x, y, vx: Math.cos(angle) * speed, vy: Math.sin(angle) * speed, life: 1, decay: 0.018 + Math.random() * 0.015, size: 1.5 + Math.random() * 2, rgb });
+        }
+      }
+
+      function spawnRipple(x, y, options = {}) {
+        const noteIndex = Math.min(NOTE_PALETTE.length - 1, Math.max(0, Math.floor((x / Math.max(1, width)) * NOTE_PALETTE.length)));
+        const paletteEntry = NOTE_PALETTE[noteIndex];
+
+        const {
+          maxRadius = Math.min(width, height) * 0.4,
+          speed = 1.65,
+          alpha = 0.72,
+          lineWidth = 2.0,
+          rgb = paletteEntry.rgb,
+          playSound = true,
+          haptic = true,
+          echo = true,
+          canBounce = true
+        } = options;
+
+        ripples.push({ x, y, radius: 3, maxRadius, speed, alpha, lineWidth, rgb, canBounce, triggeredStones: new Set() });
+
+        if (echo) {
+          setTimeout(() => {
+            ripples.push({ x, y, radius: 2, maxRadius: maxRadius * 0.72, speed: speed * 0.92, alpha: alpha * 0.48, lineWidth: lineWidth * 0.75, rgb, canBounce: false, triggeredStones: new Set() });
+          }, 125);
+        }
+
+        if (playSound) playWaterChime(noteIndex, alpha);
+        if (haptic) triggerHaptic(10);
+      }
+
+      let isPointerDown = false;
+      let lastDragTime = 0;
+
+      function handleTap(clientX, clientY, isDrag = false) {
+        if (!hasInteracted) {
+          hasInteracted = true;
+          hintEl.classList.add('hidden');
+        }
+
+        const hitStone = stones.find((s) => Math.hypot(s.x - clientX, s.y - clientY) <= s.radius + 6);
+
+        if (hitStone && !isDrag) {
+          hitStone.glowAlpha = 1.0;
+          hitStone.pulseScale = 1.07;
+          playStoneChord(NOTE_PALETTE[hitStone.noteIdx].freq);
+          triggerHaptic(18);
+          spawnSparkles(hitStone.x, hitStone.y, hitStone.theme.glow, 9);
+          spawnRipple(hitStone.x, hitStone.y, { maxRadius: Math.min(width, height) * 0.48, speed: 1.55, alpha: 0.85, lineWidth: 2.5, rgb: hitStone.theme.glow, playSound: false, haptic: false, echo: true, canBounce: true });
+          return;
+        }
+
+        if (isDrag) {
+          spawnRipple(clientX, clientY, { maxRadius: Math.min(width, height) * 0.24, speed: 1.4, alpha: 0.42, lineWidth: 1.4, playSound: Math.random() < 0.38, haptic: false, echo: false, canBounce: false });
+        } else {
+          const noteIdx = Math.min(NOTE_PALETTE.length - 1, Math.max(0, Math.floor((clientX / Math.max(1, width)) * NOTE_PALETTE.length)));
+          spawnSparkles(clientX, clientY, NOTE_PALETTE[noteIdx].rgb, 4);
+          spawnRipple(clientX, clientY);
+        }
+      }
+
+      canvas.addEventListener('pointerdown', (e) => {
+        isPointerDown = true;
+        lastDragTime = performance.now();
+        handleTap(e.clientX, e.clientY, false);
+      });
+
+      canvas.addEventListener('pointermove', (e) => {
+        if (!isPointerDown) return;
+        const now = performance.now();
+        if (now - lastDragTime > 85) {
+          lastDragTime = now;
+          handleTap(e.clientX, e.clientY, true);
+        }
+      });
+
+      window.addEventListener('pointerup', () => { isPointerDown = false; });
+      window.addEventListener('pointercancel', () => { isPointerDown = false; });
+
+      soundToggle.addEventListener('click', () => {
+        soundEnabled = !soundEnabled;
+        soundToggle.textContent = soundEnabled ? 'Sound: On' : 'Sound: Off';
+        soundToggle.classList.toggle('active', soundEnabled);
+        soundToggle.setAttribute('aria-pressed', String(soundEnabled));
+        if (soundEnabled) { initAudio(); playWaterChime(4, 0.65); }
+        updateRainAudio();
+      });
+
+      rainToggle.addEventListener('click', () => {
+        rainEnabled = !rainEnabled;
+        rainToggle.textContent = rainEnabled ? 'Gentle Rain: On' : 'Gentle Rain: Off';
+        rainToggle.classList.toggle('active', rainEnabled);
+        rainToggle.setAttribute('aria-pressed', String(rainEnabled));
+        updateRainAudio();
+        triggerHaptic(8);
+      });
+
+      stonesBtn.addEventListener('click', () => {
+        currentThemeIdx = (currentThemeIdx + 1) % STONE_THEMES.length;
+        generateStones();
+        triggerHaptic(14);
+        playWaterChime(2, 0.45);
+        setTimeout(() => playWaterChime(4, 0.45), 90);
+        setTimeout(() => playWaterChime(6, 0.45), 180);
+        stones.forEach((s) => { s.glowAlpha = 0.7; spawnSparkles(s.x, s.y, s.theme.glow, 5); });
+      });
+
+      let lastRainSpawn = 0;
+
+      function drawBackground(time) {
+        const shift = Math.sin(time * 0.0004) * 6;
+        const grad = ctx.createRadialGradient(width * 0.5, height * 0.4, 20, width * 0.5, height * 0.5, Math.max(width, height) * 0.8);
+        grad.addColorStop(0, `rgb(${18 + shift}, ${38 + shift * 0.5}, 48)`);
+        grad.addColorStop(0.55, '#0d1a24');
+        grad.addColorStop(1, '#070e14');
+        ctx.fillStyle = grad;
+        ctx.fillRect(0, 0, width, height);
+      }
+
+      function updateAndDrawRipples() {
+        for (let i = ripples.length - 1; i >= 0; i--) {
+          const r = ripples[i];
+          r.radius += r.speed;
+          const progress = r.radius / r.maxRadius;
+          const currentAlpha = r.alpha * (1 - progress);
+
+          if (currentAlpha <= 0.005 || r.radius >= r.maxRadius) { ripples.splice(i, 1); continue; }
+
+          for (let j = 0; j < stones.length; j++) {
+            if (r.triggeredStones.has(j)) continue;
+            const s = stones[j];
+            const dist = Math.hypot(s.x - r.x, s.y - r.y);
+            if (Math.abs(dist - r.radius) < 5 && dist > s.radius * 0.6) {
+              r.triggeredStones.add(j);
+              s.glowAlpha = Math.max(s.glowAlpha, currentAlpha * 0.85);
+              s.pulseScale = 1.03;
+              if (r.canBounce && currentAlpha > 0.18) {
+                spawnSparkles(s.x, s.y, s.theme.glow, 3);
+                ripples.push({ x: s.x, y: s.y, radius: s.radius * 0.9, maxRadius: s.radius + 75, speed: 1.15, alpha: currentAlpha * 0.55, lineWidth: 1.3, rgb: s.theme.glow, canBounce: false, triggeredStones: new Set([j]) });
+              }
+            }
+          }
+
+          ctx.beginPath();
+          ctx.arc(r.x, r.y, r.radius, 0, Math.PI * 2);
+          ctx.strokeStyle = `rgba(${r.rgb}, ${currentAlpha.toFixed(3)})`;
+          ctx.lineWidth = r.lineWidth * (1 - progress * 0.35);
+          ctx.stroke();
+        }
+      }
+
+      function updateAndDrawStones() {
+        for (const s of stones) {
+          if (s.glowAlpha > 0) s.glowAlpha = Math.max(0, s.glowAlpha - 0.011);
+          s.pulseScale += (1 - s.pulseScale) * 0.12;
+          ctx.save();
+          ctx.translate(s.x, s.y);
+          ctx.scale(s.pulseScale, s.pulseScale);
+
+          if (s.glowAlpha > 0.01) {
+            const auraGrad = ctx.createRadialGradient(0, 0, s.radius * 0.7, 0, 0, s.radius + 18);
+            auraGrad.addColorStop(0, `rgba(${s.theme.glow}, ${(s.glowAlpha * 0.38).toFixed(3)})`);
+            auraGrad.addColorStop(1, `rgba(${s.theme.glow}, 0)`);
+            ctx.beginPath();
+            ctx.arc(0, 0, s.radius + 18, 0, Math.PI * 2);
+            ctx.fillStyle = auraGrad;
+            ctx.fill();
+          }
+
+          ctx.beginPath();
+          s.points.forEach((p, idx) => { if (idx === 0) ctx.moveTo(p.x + 4, p.y + 6); else ctx.lineTo(p.x + 4, p.y + 6); });
+          ctx.closePath();
+          ctx.fillStyle = 'rgba(4, 9, 14, 0.58)';
+          ctx.fill();
+
+          const [br, bg, bb] = s.theme.base;
+          const [hr, hg, hb] = s.theme.highlight;
+          const stoneGrad = ctx.createRadialGradient(-s.radius * 0.3, -s.radius * 0.3, s.radius * 0.1, 0, 0, s.radius * 1.15);
+          stoneGrad.addColorStop(0, `rgb(${hr}, ${hg}, ${hb})`);
+          stoneGrad.addColorStop(1, `rgb(${br}, ${bg}, ${bb})`);
+
+          ctx.beginPath();
+          s.points.forEach((p, idx) => { if (idx === 0) ctx.moveTo(p.x, p.y); else ctx.lineTo(p.x, p.y); });
+          ctx.closePath();
+          ctx.fillStyle = stoneGrad;
+          ctx.fill();
+
+          ctx.strokeStyle = `rgba(${s.theme.glow}, ${(0.14 + s.glowAlpha * 0.35).toFixed(3)})`;
+          ctx.lineWidth = 1.2;
+          ctx.stroke();
+          ctx.restore();
+        }
+      }
+
+      function updateAndDrawSparkles() {
+        for (let i = sparkles.length - 1; i >= 0; i--) {
+          const sp = sparkles[i];
+          sp.x += sp.vx; sp.y += sp.vy; sp.vx *= 0.97; sp.vy *= 0.97; sp.life -= sp.decay;
+          if (sp.life <= 0) { sparkles.splice(i, 1); continue; }
+          ctx.beginPath();
+          ctx.arc(sp.x, sp.y, sp.size * sp.life, 0, Math.PI * 2);
+          ctx.fillStyle = `rgba(${sp.rgb}, ${(sp.life * 0.75).toFixed(3)})`;
+          ctx.fill();
+        }
+      }
+
+      function updateAndDrawFireflies(time) {
+        for (const f of fireflies) {
+          f.x += f.vx; f.y += f.vy;
+          if (f.x < -20) f.x = width + 20; if (f.x > width + 20) f.x = -20;
+          if (f.y < -20) f.y = height + 20; if (f.y > height + 20) f.y = -20;
+          const pulse = 0.25 + 0.45 * (0.5 + 0.5 * Math.sin(time * 0.0018 + f.phase));
+
+          ctx.beginPath();
+          ctx.arc(f.x, f.y, f.size * 3.4, 0, Math.PI * 2);
+          ctx.fillStyle = `rgba(${f.rgb}, ${(pulse * 0.16).toFixed(3)})`;
+          ctx.fill();
+
+          ctx.beginPath();
+          ctx.arc(f.x, f.y, f.size, 0, Math.PI * 2);
+          ctx.fillStyle = `rgba(${f.rgb}, ${pulse.toFixed(3)})`;
+          ctx.fill();
+        }
+      }
+
+      function updateAndDrawRain(time) {
+        if (rainEnabled && time - lastRainSpawn > 450) {
+          lastRainSpawn = time;
+          const rx = Math.random() * width;
+          const ry = Math.random() * height;
+          rainDrops.push({ x: rx, y: ry - 60, targetY: ry, alpha: 0.45 });
+        }
+
+        for (let i = rainDrops.length - 1; i >= 0; i--) {
+          const d = rainDrops[i];
+          d.y += 6.2;
+          if (d.y >= d.targetY) {
+            spawnRipple(d.x, d.targetY, { maxRadius: 44 + Math.random() * 28, speed: 1.1, alpha: 0.3, lineWidth: 1.1, playSound: Math.random() < 0.24, haptic: false, echo: false, canBounce: false });
+            rainDrops.splice(i, 1);
+            continue;
+          }
+          ctx.beginPath();
+          ctx.moveTo(d.x, d.y); ctx.lineTo(d.x, d.y - 10);
+          ctx.strokeStyle = `rgba(175, 215, 225, ${d.alpha})`;
+          ctx.lineWidth = 1;
+          ctx.stroke();
+        }
+      }
+
+      function animate(time) {
+        drawBackground(time);
+        updateAndDrawRipples();
+        updateAndDrawStones();
+        updateAndDrawSparkles();
+        updateAndDrawRain(time);
+        updateAndDrawFireflies(time);
+        requestAnimationFrame(animate);
+      }
+
+      window.addEventListener('resize', resize);
+      resize();
+      initFireflies();
+      setTimeout(() => { spawnRipple(width * 0.5, height * 0.5, { maxRadius: Math.min(width, height) * 0.32, speed: 1.25, alpha: 0.45, playSound: false, haptic: false, echo: true, canBounce: true }); }, 300);
+      requestAnimationFrame(animate);
+    })();
+  </script>
+</body>
+</html>
+    </template>
+
+    <template id="tpl-sand">
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#1f1b18" />
+  <title>Zen Sand & Pebble Garden — Calming Sensory Space</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+      user-select: none;
+      -webkit-user-select: none;
+    }
+
+    html, body {
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      background-color: #1f1b18;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      color: #efe5d6;
+      touch-action: none;
+    }
+
+    canvas { display: block; width: 100%; height: 100%; cursor: pointer; }
+
+    .hud {
+      position: fixed;
+      top: 16px;
+      left: 16px;
+      right: 16px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      pointer-events: none;
+      z-index: 10;
+    }
+
+    .pill-group { display: flex; gap: 8px; pointer-events: auto; }
+
+    button {
+      background: rgba(34, 29, 25, 0.78);
+      border: 1px solid rgba(235, 210, 175, 0.24);
+      color: #efe4d4;
+      padding: 8px 14px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      letter-spacing: 0.02em;
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      cursor: pointer;
+      transition: background 0.2s ease, border-color 0.2s ease, transform 0.1s ease;
+    }
+
+    button:active { transform: scale(0.95); }
+
+    button.active {
+      background: rgba(168, 134, 92, 0.36);
+      border-color: rgba(242, 214, 174, 0.58);
+      color: #ffffff;
+    }
+
+    .hint {
+      position: fixed;
+      bottom: 64px;
+      left: 50%;
+      transform: translateX(-50%);
+      font-size: 0.9rem;
+      color: rgba(239, 228, 212, 0.72);
+      letter-spacing: 0.03em;
+      pointer-events: none;
+      text-align: center;
+      transition: opacity 1.2s ease;
+      white-space: nowrap;
+    }
+
+    .hint.hidden { opacity: 0; }
+  </style>
+</head>
+<body>
+  <div class="hud">
+    <div class="pill-group">
+      <button id="rakeToggle" class="active" aria-pressed="true">Rake: 3-Tine</button>
+    </div>
+    <div class="pill-group">
+      <button id="soundToggle" class="active" aria-pressed="true">Sound: On</button>
+      <button id="smoothBtn">Smooth Sand</button>
+    </div>
+  </div>
+
+  <div id="hint" class="hint">Drag to rake sand • Drag stones to place them</div>
+  <canvas id="garden"></canvas>
+
+  <script>
+    (() => {
+      const canvas = document.getElementById('garden');
+      const ctx = canvas.getContext('2d');
+      const rakeToggle = document.getElementById('rakeToggle');
+      const soundToggle = document.getElementById('soundToggle');
+      const smoothBtn = document.getElementById('smoothBtn');
+      const hintEl = document.getElementById('hint');
+
+      const sandLayer = document.createElement('canvas');
+      const sandCtx = sandLayer.getContext('2d');
+
+      let width = 0;
+      let height = 0;
+      let dpr = Math.min(window.devicePixelRatio || 1, 2);
+
+      let soundEnabled = true;
+      let wideRake = true;
+      let hasInteracted = false;
+
+      const stones = [];
+      let draggedStone = null;
+      let dragOffsetX = 0;
+      let dragOffsetY = 0;
+      let lastPointer = null;
+      let lastSoundTime = 0;
+
+      const SAND_THEMES = [
+        { baseTop: '#c9b494', baseMid: '#baa280', baseBottom: '#a68d6b', grooveDark: 'rgba(92, 72, 48, 0.34)', grooveHighlight: 'rgba(247, 234, 210, 0.34)', speck: 'rgba(84, 66, 44, 0.14)' },
+        { baseTop: '#9aa59c', baseMid: '#88948b', baseBottom: '#748077', grooveDark: 'rgba(46, 56, 49, 0.35)', grooveHighlight: 'rgba(218, 228, 220, 0.30)', speck: 'rgba(42, 50, 44, 0.14)' },
+        { baseTop: '#c9a68b', baseMid: '#b89276', baseBottom: '#a17b60', grooveDark: 'rgba(88, 56, 38, 0.34)', grooveHighlight: 'rgba(246, 224, 206, 0.32)', speck: 'rgba(80, 50, 34, 0.14)' }
+      ];
+      let sandThemeIdx = 0;
+
+      let audioCtx = null;
+      let noiseBuffer = null;
+
+      function initAudio() {
+        if (!audioCtx) {
+          const AudioContext = window.AudioContext || window.webkitAudioContext;
+          audioCtx = new AudioContext();
+        }
+        if (audioCtx.state === 'suspended') audioCtx.resume();
+        if (!noiseBuffer && audioCtx) {
+          const len = audioCtx.sampleRate * 1.5;
+          noiseBuffer = audioCtx.createBuffer(1, len, audioCtx.sampleRate);
+          const data = noiseBuffer.getChannelData(0);
+          for (let i = 0; i < len; i++) data[i] = Math.random() * 2 - 1;
+        }
+      }
+
+      function playSandBrush(speedRatio = 0.5) {
+        if (!soundEnabled) return;
+        initAudio();
+        if (!audioCtx || !noiseBuffer) return;
+
+        const now = audioCtx.currentTime;
+        if (now - lastSoundTime < 0.065) return;
+        lastSoundTime = now;
+
+        const src = audioCtx.createBufferSource();
+        src.buffer = noiseBuffer;
+        src.loop = true;
+
+        const filter = audioCtx.createBiquadFilter();
+        filter.type = 'bandpass';
+        filter.frequency.setValueAtTime(900 + speedRatio * 900, now);
+        filter.Q.value = 1.8;
+
+        const gain = audioCtx.createGain();
+        const peak = 0.022 + Math.min(0.025, speedRatio * 0.025);
+        gain.gain.setValueAtTime(0.0001, now);
+        gain.gain.exponentialRampToValueAtTime(peak, now + 0.015);
+        gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.09);
+
+        src.connect(filter);
+        filter.connect(gain);
+        gain.connect(audioCtx.destination);
+        src.start(now, Math.random() * 1.0, 0.1);
+      }
+
+      function playStoneSettle() {
+        if (!soundEnabled) return;
+        initAudio();
+        if (!audioCtx) return;
+
+        const now = audioCtx.currentTime;
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.type = 'sine';
+        osc.frequency.setValueAtTime(165 + Math.random() * 45, now);
+        osc.frequency.exponentialRampToValueAtTime(95, now + 0.14);
+
+        gain.gain.setValueAtTime(0.0001, now);
+        gain.gain.exponentialRampToValueAtTime(0.07, now + 0.012);
+        gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.18);
+
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+        osc.start(now);
+        osc.stop(now + 0.2);
+      }
+
+      function triggerHaptic(ms = 9) {
+        if (typeof navigator !== 'undefined' && 'vibrate' in navigator) {
+          try { navigator.vibrate(ms); } catch (_) {}
+        }
+      }
+
+      function fillSandSurface() {
+        const theme = SAND_THEMES[sandThemeIdx];
+        sandCtx.save();
+        sandCtx.setTransform(1, 0, 0, 1, 0, 0);
+
+        const grad = sandCtx.createLinearGradient(0, 0, 0, sandLayer.height);
+        grad.addColorStop(0, theme.baseTop);
+        grad.addColorStop(0.55, theme.baseMid);
+        grad.addColorStop(1, theme.baseBottom);
+        sandCtx.fillStyle = grad;
+        sandCtx.fillRect(0, 0, sandLayer.width, sandLayer.height);
+
+        sandCtx.fillStyle = theme.speck;
+        const grainCount = Math.min(2800, Math.floor((sandLayer.width * sandLayer.height) / 500));
+        for (let i = 0; i < grainCount; i++) {
+          sandCtx.fillRect(Math.random() * sandLayer.width, Math.random() * sandLayer.height, 1.5, 1.5);
+        }
+        sandCtx.restore();
+      }
+
+      function rakeSegment(p1, p2) {
+        const theme = SAND_THEMES[sandThemeIdx];
+        const dx = p2.x - p1.x;
+        const dy = p2.y - p1.y;
+        const dist = Math.hypot(dx, dy);
+        if (dist < 0.5) return;
+
+        const nx = -dy / dist;
+        const ny = dx / dist;
+        const offsets = wideRake ? [-13, 0, 13] : [0];
+
+        sandCtx.save();
+        sandCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        sandCtx.lineCap = 'round';
+        sandCtx.lineJoin = 'round';
+
+        for (const off of offsets) {
+          const sx1 = p1.x + nx * off, sy1 = p1.y + ny * off;
+          const sx2 = p2.x + nx * off, sy2 = p2.y + ny * off;
+
+          sandCtx.strokeStyle = theme.grooveHighlight;
+          sandCtx.lineWidth = wideRake ? 9 : 13;
+          sandCtx.beginPath();
+          sandCtx.moveTo(sx1 - nx * 2.2, sy1 - ny * 2.2);
+          sandCtx.lineTo(sx2 - nx * 2.2, sy2 - ny * 2.2);
+          sandCtx.stroke();
+
+          sandCtx.strokeStyle = theme.grooveDark;
+          sandCtx.lineWidth = wideRake ? 7 : 10;
+          sandCtx.beginPath();
+          sandCtx.moveTo(sx1, sy1);
+          sandCtx.lineTo(sx2, sy2);
+          sandCtx.stroke();
+        }
+
+        sandCtx.restore();
+        playSandBrush(Math.min(1, dist / 24));
+      }
+
+      function createStones() {
+        stones.length = 0;
+        const count = width < 600 ? 4 : 5;
+        const margin = 85;
+
+        for (let i = 0; i < count; i++) {
+          let attempts = 0;
+          while (attempts < 40) {
+            attempts++;
+            const radius = 24 + Math.random() * 18;
+            const x = margin + Math.random() * (width - margin * 2);
+            const y = margin + 45 + Math.random() * (height - margin * 2 - 45);
+            const overlaps = stones.some((s) => Math.hypot(s.x - x, s.y - y) < s.radius + radius + 55);
+            if (!overlaps) {
+              const pts = [];
+              const segs = 14;
+              for (let j = 0; j < segs; j++) {
+                const ang = (j / segs) * Math.PI * 2;
+                const wobble = 0.88 + Math.sin(j * 2.1 + i) * 0.07 + Math.random() * 0.05;
+                pts.push({ x: Math.cos(ang) * radius * wobble, y: Math.sin(ang) * radius * wobble * 0.86 });
+              }
+              stones.push({ x, y, radius, pts, tone: 46 + i * 7, lift: 0 });
+              break;
+            }
+          }
+        }
+      }
+
+      function resize() {
+        width = window.innerWidth;
+        height = window.innerHeight;
+        dpr = Math.min(window.devicePixelRatio || 1, 2);
+
+        canvas.width = Math.floor(width * dpr);
+        canvas.height = Math.floor(height * dpr);
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+        sandLayer.width = Math.floor(width * dpr);
+        sandLayer.height = Math.floor(height * dpr);
+
+        fillSandSurface();
+        if (stones.length === 0) createStones();
+      }
+
+      canvas.addEventListener('pointerdown', (e) => {
+        e.preventDefault();
+        if (!hasInteracted) { hasInteracted = true; hintEl.classList.add('hidden'); }
+        initAudio();
+
+        const px = e.clientX, py = e.clientY;
+        lastPointer = { x: px, y: py };
+
+        for (let i = stones.length - 1; i >= 0; i--) {
+          const s = stones[i];
+          if (Math.hypot(px - s.x, py - s.y) <= s.radius + 6) {
+            draggedStone = s;
+            dragOffsetX = s.x - px;
+            dragOffsetY = s.y - py;
+            s.lift = 1;
+            stones.splice(i, 1);
+            stones.push(s);
+            triggerHaptic(10);
+            return;
+          }
+        }
+      });
+
+      canvas.addEventListener('pointermove', (e) => {
+        if (!lastPointer) return;
+        const curr = { x: e.clientX, y: e.clientY };
+        if (draggedStone) {
+          draggedStone.x = Math.max(40, Math.min(width - 40, curr.x + dragOffsetX));
+          draggedStone.y = Math.max(70, Math.min(height - 50, curr.y + dragOffsetY));
+          lastPointer = curr;
+          return;
+        }
+        rakeSegment(lastPointer, curr);
+        lastPointer = curr;
+      });
+
+      function endPointer() {
+        if (draggedStone) {
+          draggedStone.lift = 0;
+          playStoneSettle();
+          triggerHaptic(8);
+          draggedStone = null;
+        }
+        lastPointer = null;
+      }
+
+      window.addEventListener('pointerup', endPointer);
+      window.addEventListener('pointercancel', endPointer);
+
+      rakeToggle.addEventListener('click', () => {
+        wideRake = !wideRake;
+        rakeToggle.textContent = wideRake ? 'Rake: 3-Tine' : 'Rake: Single';
+        rakeToggle.setAttribute('aria-pressed', String(wideRake));
+        triggerHaptic(8);
+      });
+
+      soundToggle.addEventListener('click', () => {
+        soundEnabled = !soundEnabled;
+        soundToggle.textContent = soundEnabled ? 'Sound: On' : 'Sound: Off';
+        soundToggle.classList.toggle('active', soundEnabled);
+        soundToggle.setAttribute('aria-pressed', String(soundEnabled));
+        if (soundEnabled) { initAudio(); playStoneSettle(); }
+      });
+
+      smoothBtn.addEventListener('click', () => {
+        sandThemeIdx = (sandThemeIdx + 1) % SAND_THEMES.length;
+        fillSandSurface();
+        createStones();
+        playStoneSettle();
+        triggerHaptic(14);
+      });
+
+      function drawStones() {
+        for (const s of stones) {
+          const offset = s.lift * 6;
+          ctx.save();
+          ctx.translate(s.x + offset * 0.4, s.y + offset);
+
+          ctx.beginPath();
+          s.pts.forEach((p, idx) => { if (idx === 0) ctx.moveTo(p.x + 3 - offset * 0.3, p.y + 5); else ctx.lineTo(p.x + 3 - offset * 0.3, p.y + 5); });
+          ctx.closePath();
+          ctx.fillStyle = `rgba(28, 22, 16, ${s.lift > 0 ? 0.35 : 0.25})`;
+          ctx.fill();
+
+          const grad = ctx.createRadialGradient(-s.radius * 0.3, -s.radius * 0.3, s.radius * 0.1, 0, 0, s.radius * 1.15);
+          const t = s.tone;
+          grad.addColorStop(0, `rgb(${t + 36}, ${t + 34}, ${t + 30})`);
+          grad.addColorStop(1, `rgb(${t - 10}, ${t - 10}, ${t - 12})`);
+
+          ctx.beginPath();
+          s.pts.forEach((p, idx) => { if (idx === 0) ctx.moveTo(p.x, p.y); else ctx.lineTo(p.x, p.y); });
+          ctx.closePath();
+          ctx.fillStyle = grad;
+          ctx.fill();
+
+          ctx.strokeStyle = 'rgba(255, 248, 235, 0.16)';
+          ctx.lineWidth = 1;
+          ctx.stroke();
+          ctx.restore();
+        }
+      }
+
+      function animate() {
+        ctx.save();
+        ctx.setTransform(1, 0, 0, 1, 0, 0);
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        ctx.drawImage(sandLayer, 0, 0);
+        ctx.restore();
+
+        drawStones();
+        requestAnimationFrame(animate);
+      }
+
+      window.addEventListener('resize', resize);
+      resize();
+      requestAnimationFrame(animate);
+    })();
+  </script>
+</body>
+</html>
+    </template>
+
+    <template id="tpl-lantern">
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#121024" />
+  <title>Glowing Lantern Drift — Calming Sensory Space</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+      user-select: none;
+      -webkit-user-select: none;
+    }
+
+    html, body {
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      background-color: #121024;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      color: #f4e8d8;
+      touch-action: none;
+    }
+
+    canvas { display: block; width: 100%; height: 100%; cursor: pointer; }
+
+    .hud {
+      position: fixed;
+      top: 16px;
+      left: 16px;
+      right: 16px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      pointer-events: none;
+      z-index: 10;
+    }
+
+    .pill-group { display: flex; gap: 8px; pointer-events: auto; }
+
+    .counter-pill {
+      background: rgba(24, 20, 44, 0.72);
+      border: 1px solid rgba(255, 210, 145, 0.25);
+      color: #f7dfc0;
+      padding: 8px 14px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      letter-spacing: 0.03em;
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+    }
+
+    button {
+      background: rgba(24, 20, 44, 0.74);
+      border: 1px solid rgba(255, 210, 145, 0.26);
+      color: #f5e6d3;
+      padding: 8px 14px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      letter-spacing: 0.02em;
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      cursor: pointer;
+      transition: background 0.2s ease, border-color 0.2s ease, transform 0.1s ease;
+    }
+
+    button:active { transform: scale(0.95); }
+
+    button.active {
+      background: rgba(214, 148, 78, 0.34);
+      border-color: rgba(255, 214, 148, 0.62);
+      color: #ffffff;
+    }
+
+    .hint {
+      position: fixed;
+      bottom: 64px;
+      left: 50%;
+      transform: translateX(-50%);
+      font-size: 0.9rem;
+      color: rgba(247, 226, 198, 0.72);
+      letter-spacing: 0.03em;
+      pointer-events: none;
+      text-align: center;
+      transition: opacity 1.2s ease;
+      white-space: nowrap;
+    }
+
+    .hint.hidden { opacity: 0; }
+  </style>
+</head>
+<body>
+  <div class="hud">
+    <div class="pill-group">
+      <div class="counter-pill" id="lightCounter">Sparks: 0</div>
+    </div>
+    <div class="pill-group">
+      <button id="breezeToggle" aria-pressed="false">Night Breeze: Off</button>
+      <button id="soundToggle" class="active" aria-pressed="true">Sound: On</button>
+      <button id="skyBtn">Sky Mood</button>
+    </div>
+  </div>
+
+  <div id="hint" class="hint">Hold screen or Space to lift • Release to glide</div>
+  <canvas id="sky"></canvas>
+
+  <script>
+    (() => {
+      const canvas = document.getElementById('sky');
+      const ctx = canvas.getContext('2d');
+      const lightCounterEl = document.getElementById('lightCounter');
+      const breezeToggle = document.getElementById('breezeToggle');
+      const soundToggle = document.getElementById('soundToggle');
+      const skyBtn = document.getElementById('skyBtn');
+      const hintEl = document.getElementById('hint');
+
+      let width = 0;
+      let height = 0;
+      let dpr = Math.min(window.devicePixelRatio || 1, 2);
+
+      let soundEnabled = true;
+      let breezeEnabled = false;
+      let isHolding = false;
+      let hasInteracted = false;
+      let sparksCollected = 0;
+
+      const SKY_THEMES = [
+        { name: 'Twilight Amber', top: '#121026', mid: '#261c3b', horizon: '#4a2c3d', hillFar: '#1a152e', hillMid: '#131024', hillNear: '#0b0917', lanternCore: '#fff7df', lanternMid: '#ffb85c', lanternGlow: '255, 182, 92' },
+        { name: 'Aurora Pine', top: '#0b1922', mid: '#142d38', horizon: '#22484d', hillFar: '#0f242c', hillMid: '#0b1b22', hillNear: '#071117', lanternCore: '#f2fff8', lanternMid: '#8ae8c4', lanternGlow: '138, 232, 196' },
+        { name: 'Dusk Rose', top: '#1a1226', mid: '#351f3b', horizon: '#5c3344', hillFar: '#24152b', hillMid: '#180f1f', hillNear: '#0e0814', lanternCore: '#fff3f0', lanternMid: '#f59eb0', lanternGlow: '245, 158, 176' }
+      ];
+      let skyThemeIdx = 0;
+
+      const lantern = { x: 0, y: 0, vy: 0, tilt: 0, swayPhase: 0, boostGlow: 0 };
+      const stars = [];
+      const lightOrbs = [];
+      const trailParticles = [];
+      const burstParticles = [];
+      const wisps = [];
+
+      const NOTES = [293.66, 329.63, 392.00, 440.00, 523.25, 587.33, 659.25, 783.99];
+      let noteStep = 0;
+
+      let audioCtx = null;
+      let breezeGainNode = null;
+
+      function initAudio() {
+        if (!audioCtx) {
+          const AudioContext = window.AudioContext || window.webkitAudioContext;
+          audioCtx = new AudioContext();
+        }
+        if (audioCtx.state === 'suspended') audioCtx.resume();
+      }
+
+      function playCollectNote() {
+        if (!soundEnabled) return;
+        initAudio();
+        if (!audioCtx) return;
+
+        const now = audioCtx.currentTime;
+        const freq = NOTES[noteStep % NOTES.length];
+        noteStep++;
+
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.type = 'sine';
+        osc.frequency.setValueAtTime(freq, now);
+
+        const shimmer = audioCtx.createOscillator();
+        const shimmerGain = audioCtx.createGain();
+        shimmer.type = 'triangle';
+        shimmer.frequency.setValueAtTime(freq * 1.5, now);
+
+        gain.gain.setValueAtTime(0.0001, now);
+        gain.gain.exponentialRampToValueAtTime(0.075, now + 0.03);
+        gain.gain.exponentialRampToValueAtTime(0.0001, now + 2.0);
+
+        shimmerGain.gain.setValueAtTime(0.0001, now);
+        shimmerGain.gain.exponentialRampToValueAtTime(0.018, now + 0.04);
+        shimmerGain.gain.exponentialRampToValueAtTime(0.0001, now + 1.2);
+
+        osc.connect(gain); gain.connect(audioCtx.destination);
+        shimmer.connect(shimmerGain); shimmerGain.connect(audioCtx.destination);
+
+        osc.start(now); shimmer.start(now);
+        osc.stop(now + 2.1); shimmer.stop(now + 1.3);
+      }
+
+      function setupBreezeAudio() {
+        initAudio();
+        if (!audioCtx || breezeGainNode) return;
+
+        const bufferSize = audioCtx.sampleRate * 3;
+        const buffer = audioCtx.createBuffer(1, bufferSize, audioCtx.sampleRate);
+        const output = buffer.getChannelData(0);
+        let lastOut = 0;
+
+        for (let i = 0; i < bufferSize; i++) {
+          const white = Math.random() * 2 - 1;
+          output[i] = (lastOut + 0.02 * white) / 1.02;
+          lastOut = output[i];
+          output[i] *= 0.28;
+        }
+
+        const source = audioCtx.createBufferSource();
+        source.buffer = buffer; source.loop = true;
+
+        const filter = audioCtx.createBiquadFilter();
+        filter.type = 'bandpass'; filter.frequency.value = 340; filter.Q.value = 1.4;
+
+        breezeGainNode = audioCtx.createGain();
+        breezeGainNode.gain.value = 0.0001;
+
+        source.connect(filter); filter.connect(breezeGainNode); breezeGainNode.connect(audioCtx.destination);
+        source.start();
+      }
+
+      function updateBreezeAudio() {
+        if (!soundEnabled || !breezeEnabled) {
+          if (breezeGainNode && audioCtx) breezeGainNode.gain.setTargetAtTime(0.0001, audioCtx.currentTime, 0.5);
+          return;
+        }
+        setupBreezeAudio();
+        if (breezeGainNode && audioCtx) breezeGainNode.gain.setTargetAtTime(0.14, audioCtx.currentTime, 0.7);
+      }
+
+      function triggerHaptic(ms = 10) {
+        if (typeof navigator !== 'undefined' && 'vibrate' in navigator) {
+          try { navigator.vibrate(ms); } catch (_) {}
+        }
+      }
+
+      function resize() {
+        width = window.innerWidth;
+        height = window.innerHeight;
+        dpr = Math.min(window.devicePixelRatio || 1, 2);
+
+        canvas.width = Math.floor(width * dpr);
+        canvas.height = Math.floor(height * dpr);
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+        lantern.x = Math.min(width * 0.28, 170);
+        if (lantern.y === 0) lantern.y = height * 0.48;
+        else lantern.y = Math.min(height - 90, Math.max(70, lantern.y));
+
+        initStars();
+      }
+
+      function initStars() {
+        stars.length = 0;
+        const count = Math.min(90, Math.floor((width * height) / 9000));
+        for (let i = 0; i < count; i++) {
+          stars.push({ x: Math.random() * width, y: Math.random() * height * 0.72, size: 0.7 + Math.random() * 1.5, phase: Math.random() * Math.PI * 2, speed: 0.12 + Math.random() * 0.25 });
+        }
+      }
+
+      function spawnOrb(initialX = width + 40) {
+        const minY = height * 0.16, maxY = height * 0.74;
+        const orbColors = ['255, 214, 130', '168, 238, 208', '248, 184, 206', '188, 214, 255'];
+        const y = minY + Math.random() * (maxY - minY);
+        lightOrbs.push({ x: initialX, y, baseY: y, bobPhase: Math.random() * Math.PI * 2, radius: 7 + Math.random() * 4, speed: 1.35 + Math.random() * 0.45, rgb: orbColors[Math.floor(Math.random() * orbColors.length)] });
+      }
+
+      function spawnBurst(x, y, rgb) {
+        for (let i = 0; i < 14; i++) {
+          const angle = (i / 14) * Math.PI * 2 + Math.random() * 0.3;
+          const speed = 0.7 + Math.random() * 1.8;
+          burstParticles.push({ x, y, vx: Math.cos(angle) * speed, vy: Math.sin(angle) * speed, life: 1, decay: 0.02 + Math.random() * 0.015, size: 2 + Math.random() * 2.2, rgb });
+        }
+      }
+
+      function startHold() {
+        isHolding = true;
+        if (!hasInteracted) { hasInteracted = true; hintEl.classList.add('hidden'); }
+        initAudio();
+      }
+
+      function endHold() { isHolding = false; }
+
+      canvas.addEventListener('pointerdown', (e) => { e.preventDefault(); startHold(); });
+      window.addEventListener('pointerup', endHold);
+      window.addEventListener('pointercancel', endHold);
+
+      window.addEventListener('keydown', (e) => {
+        if (e.code === 'Space' || e.code === 'ArrowUp' || e.code === 'KeyW') { e.preventDefault(); startHold(); }
+      });
+      window.addEventListener('keyup', (e) => {
+        if (e.code === 'Space' || e.code === 'ArrowUp' || e.code === 'KeyW') endHold();
+      });
+
+      soundToggle.addEventListener('click', () => {
+        soundEnabled = !soundEnabled;
+        soundToggle.textContent = soundEnabled ? 'Sound: On' : 'Sound: Off';
+        soundToggle.classList.toggle('active', soundEnabled);
+        soundToggle.setAttribute('aria-pressed', String(soundEnabled));
+        if (soundEnabled) { initAudio(); playCollectNote(); }
+        updateBreezeAudio();
+      });
+
+      breezeToggle.addEventListener('click', () => {
+        breezeEnabled = !breezeEnabled;
+        breezeToggle.textContent = breezeEnabled ? 'Night Breeze: On' : 'Night Breeze: Off';
+        breezeToggle.classList.toggle('active', breezeEnabled);
+        breezeToggle.setAttribute('aria-pressed', String(breezeEnabled));
+        updateBreezeAudio();
+        triggerHaptic(8);
+      });
+
+      skyBtn.addEventListener('click', () => {
+        skyThemeIdx = (skyThemeIdx + 1) % SKY_THEMES.length;
+        triggerHaptic(12);
+        spawnBurst(lantern.x, lantern.y, SKY_THEMES[skyThemeIdx].lanternGlow);
+      });
+
+      function drawSkyAndStars(time, theme) {
+        const grad = ctx.createLinearGradient(0, 0, 0, height);
+        grad.addColorStop(0, theme.top); grad.addColorStop(0.58, theme.mid); grad.addColorStop(1, theme.horizon);
+        ctx.fillStyle = grad; ctx.fillRect(0, 0, width, height);
+
+        const moonX = width * 0.78, moonY = height * 0.2;
+        const moonHalo = ctx.createRadialGradient(moonX, moonY, 10, moonX, moonY, 110);
+        moonHalo.addColorStop(0, 'rgba(255, 245, 224, 0.22)'); moonHalo.addColorStop(0.5, 'rgba(255, 235, 200, 0.06)'); moonHalo.addColorStop(1, 'rgba(255, 235, 200, 0)');
+        ctx.fillStyle = moonHalo; ctx.beginPath(); ctx.arc(moonX, moonY, 110, 0, Math.PI * 2); ctx.fill();
+
+        ctx.fillStyle = 'rgba(255, 248, 232, 0.85)'; ctx.beginPath(); ctx.arc(moonX, moonY, 22, 0, Math.PI * 2); ctx.fill();
+
+        for (const s of stars) {
+          s.x -= s.speed;
+          if (s.x < 0) s.x = width;
+          const alpha = 0.28 + 0.55 * (0.5 + 0.5 * Math.sin(time * 0.002 + s.phase));
+          ctx.fillStyle = `rgba(255, 246, 232, ${alpha.toFixed(3)})`;
+          ctx.beginPath(); ctx.arc(s.x, s.y, s.size, 0, Math.PI * 2); ctx.fill();
+        }
+      }
+
+      function drawParallaxHills(scrollPos, baseHeightRatio, amplitude, wavelength, speedMult, color) {
+        ctx.fillStyle = color; ctx.beginPath(); ctx.moveTo(0, height);
+        const offset = scrollPos * speedMult;
+        for (let x = 0; x <= width + 20; x += 16) {
+          const wx = x + offset;
+          const y = height * baseHeightRatio + Math.sin(wx * wavelength) * amplitude + Math.cos(wx * wavelength * 0.45) * (amplitude * 0.5);
+          ctx.lineTo(x, y);
+        }
+        ctx.lineTo(width, height); ctx.closePath(); ctx.fill();
+      }
+
+      function updateAndDrawOrbs(time) {
+        while (lightOrbs.length < 5) {
+          const rightmost = lightOrbs.reduce((max, o) => Math.max(max, o.x), width * 0.55);
+          spawnOrb(rightmost + 170 + Math.random() * 140);
+        }
+
+        for (let i = lightOrbs.length - 1; i >= 0; i--) {
+          const orb = lightOrbs[i];
+          orb.x -= orb.speed;
+          orb.y = orb.baseY + Math.sin(time * 0.0025 + orb.bobPhase) * 14;
+
+          const dx = lantern.x - orb.x, dy = lantern.y - orb.y;
+          const dist = Math.hypot(dx, dy);
+
+          if (dist < 95) { orb.x += dx * 0.06; orb.y += dy * 0.06; orb.baseY += dy * 0.06; }
+
+          if (dist < 34) {
+            sparksCollected++;
+            lightCounterEl.textContent = `Sparks: ${sparksCollected}`;
+            lantern.boostGlow = 1;
+            playCollectNote();
+            triggerHaptic(12);
+            spawnBurst(orb.x, orb.y, orb.rgb);
+            lightOrbs.splice(i, 1);
+            continue;
+          }
+
+          if (orb.x < -50) { lightOrbs.splice(i, 1); continue; }
+
+          const halo = ctx.createRadialGradient(orb.x, orb.y, 1, orb.x, orb.y, orb.radius * 3.4);
+          halo.addColorStop(0, `rgba(${orb.rgb}, 0.65)`); halo.addColorStop(0.5, `rgba(${orb.rgb}, 0.18)`); halo.addColorStop(1, `rgba(${orb.rgb}, 0)`);
+          ctx.fillStyle = halo; ctx.beginPath(); ctx.arc(orb.x, orb.y, orb.radius * 3.4, 0, Math.PI * 2); ctx.fill();
+
+          ctx.fillStyle = 'rgba(255, 252, 244, 0.92)'; ctx.beginPath(); ctx.arc(orb.x, orb.y, orb.radius * 0.55, 0, Math.PI * 2); ctx.fill();
+        }
+      }
+
+      function updateAndDrawLantern(time, theme) {
+        const targetAccel = isHolding ? -0.17 : 0.085;
+        lantern.vy += targetAccel;
+        lantern.vy *= 0.94;
+        lantern.vy = Math.max(-3.6, Math.min(2.8, lantern.vy));
+        lantern.y += lantern.vy;
+
+        const topBound = 68, bottomBound = height - 88;
+        if (lantern.y < topBound) { lantern.y = topBound; lantern.vy *= -0.25; }
+        else if (lantern.y > bottomBound) { lantern.y = bottomBound; lantern.vy *= -0.35; }
+
+        lantern.swayPhase += 0.03;
+        const swayAngle = Math.sin(lantern.swayPhase) * 0.05 + lantern.vy * 0.04;
+        lantern.tilt += (swayAngle - lantern.tilt) * 0.12;
+        lantern.boostGlow = Math.max(0, lantern.boostGlow - 0.025);
+
+        if (Math.random() < (isHolding ? 0.65 : 0.3)) {
+          trailParticles.push({ x: lantern.x - 6, y: lantern.y + 12, vx: -1.1 - Math.random() * 0.8, vy: (Math.random() - 0.5) * 0.4 + (isHolding ? 0.5 : 0.1), life: 1, decay: 0.018 + Math.random() * 0.01, size: (isHolding ? 2.6 : 1.8) + Math.random() * 1.4 });
+        }
+
+        for (let i = trailParticles.length - 1; i >= 0; i--) {
+          const p = trailParticles[i];
+          p.x += p.vx; p.y += p.vy; p.life -= p.decay;
+          if (p.life <= 0) { trailParticles.splice(i, 1); continue; }
+          ctx.fillStyle = `rgba(${theme.lanternGlow}, ${(p.life * 0.48).toFixed(3)})`;
+          ctx.beginPath(); ctx.arc(p.x, p.y, p.size * p.life, 0, Math.PI * 2); ctx.fill();
+        }
+
+        const glowRadius = 68 + (isHolding ? 16 : 0) + lantern.boostGlow * 26;
+        const aura = ctx.createRadialGradient(lantern.x, lantern.y, 4, lantern.x, lantern.y, glowRadius);
+        aura.addColorStop(0, `rgba(${theme.lanternGlow}, 0.52)`); aura.addColorStop(0.45, `rgba(${theme.lanternGlow}, 0.16)`); aura.addColorStop(1, `rgba(${theme.lanternGlow}, 0)`);
+        ctx.fillStyle = aura; ctx.beginPath(); ctx.arc(lantern.x, lantern.y, glowRadius, 0, Math.PI * 2); ctx.fill();
+
+        ctx.save();
+        ctx.translate(lantern.x, lantern.y);
+        ctx.rotate(lantern.tilt);
+
+        const bodyGrad = ctx.createRadialGradient(0, 2, 2, 0, 0, 22);
+        bodyGrad.addColorStop(0, theme.lanternCore); bodyGrad.addColorStop(0.75, theme.lanternMid); bodyGrad.addColorStop(1, `rgba(${theme.lanternGlow}, 0.85)`);
+
+        ctx.fillStyle = bodyGrad;
+        ctx.beginPath();
+        ctx.moveTo(-11, -15); ctx.quadraticCurveTo(-17, 0, -9, 15); ctx.lineTo(9, 15); ctx.quadraticCurveTo(17, 0, 11, -15);
+        ctx.closePath(); ctx.fill();
+
+        ctx.fillStyle = '#241b24';
+        ctx.fillRect(-10, -17, 20, 3); ctx.fillRect(-8, 15, 16, 3);
+
+        ctx.strokeStyle = `rgba(${theme.lanternGlow}, 0.75)`; ctx.lineWidth = 1.5;
+        ctx.beginPath(); ctx.moveTo(0, 18); ctx.lineTo(Math.sin(time * 0.005) * 3, 27); ctx.stroke();
+        ctx.restore();
+      }
+
+      function updateAndDrawBursts() {
+        for (let i = burstParticles.length - 1; i >= 0; i--) {
+          const b = burstParticles[i];
+          b.x += b.vx; b.y += b.vy; b.vx *= 0.96; b.vy *= 0.96; b.life -= b.decay;
+          if (b.life <= 0) { burstParticles.splice(i, 1); continue; }
+          ctx.fillStyle = `rgba(${b.rgb}, ${(b.life * 0.85).toFixed(3)})`;
+          ctx.beginPath(); ctx.arc(b.x, b.y, b.size * b.life, 0, Math.PI * 2); ctx.fill();
+        }
+      }
+
+      function updateAndDrawWisps() {
+        if (wisps.length < 4 && Math.random() < 0.02) {
+          wisps.push({ x: width + 80, y: height * (0.2 + Math.random() * 0.55), len: 70 + Math.random() * 90, speed: 2.2 + Math.random() * 1.2, alpha: 0.06 + Math.random() * 0.06 });
+        }
+        for (let i = wisps.length - 1; i >= 0; i--) {
+          const w = wisps[i];
+          w.x -= w.speed;
+          if (w.x + w.len < 0) { wisps.splice(i, 1); continue; }
+          ctx.strokeStyle = `rgba(255, 245, 232, ${w.alpha})`; ctx.lineWidth = 1.5;
+          ctx.beginPath(); ctx.moveTo(w.x, w.y); ctx.quadraticCurveTo(w.x + w.len * 0.5, w.y - 6, w.x + w.len, w.y); ctx.stroke();
+        }
+      }
+
+      let scrollPos = 0;
+      function animate(time) {
+        const theme = SKY_THEMES[skyThemeIdx];
+        scrollPos += 1.2;
+
+        drawSkyAndStars(time, theme);
+        updateAndDrawWisps();
+        drawParallaxHills(scrollPos, 0.76, 26, 0.004, 0.35, theme.hillFar);
+        drawParallaxHills(scrollPos, 0.83, 22, 0.006, 0.7, theme.hillMid);
+        drawParallaxHills(scrollPos, 0.90, 16, 0.009, 1.25, theme.hillNear);
+
+        updateAndDrawOrbs(time);
+        updateAndDrawLantern(time, theme);
+        updateAndDrawBursts();
+        requestAnimationFrame(animate);
+      }
+
+      window.addEventListener('resize', resize);
+      resize();
+      for (let i = 0; i < 4; i++) spawnOrb(width * (0.45 + i * 0.22));
+      requestAnimationFrame(animate);
+    })();
+  </script>
+</body>
+</html>
+    </template>
 
     <!-- Leaflet JS -->
     <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
@@ -669,6 +2408,38 @@
                     }
                 }, 100);
             }
+        }
+
+        function openDirectoryCategory(categoryKey) {
+            const catSelect = document.getElementById('categoryFilter');
+            if (catSelect) {
+                catSelect.value = categoryKey;
+            }
+            switchTab('directory');
+            filterResources();
+        }
+
+        function openSensoryGame(gameKey) {
+            const tpl = document.getElementById(`tpl-${gameKey}`);
+            const modal = document.getElementById('sensoryModal');
+            const frame = document.getElementById('sensoryFrame');
+            if (!tpl || !modal || !frame) return;
+
+            frame.srcdoc = tpl.innerHTML;
+            modal.classList.add('active');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeSensoryGame() {
+            const modal = document.getElementById('sensoryModal');
+            const frame = document.getElementById('sensoryFrame');
+            if (frame) {
+                frame.srcdoc = '';
+            }
+            if (modal) {
+                modal.classList.remove('active');
+            }
+            document.body.style.overflow = '';
         }
 
         function initMap() {
