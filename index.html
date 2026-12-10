@@ -180,6 +180,51 @@
             padding-bottom: 0.5rem;
         }
 
+        /* Dashboard Cards */
+        .dashboard-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 1rem;
+            margin-top: 1.25rem;
+        }
+
+        .dash-card {
+            background: #FAF9F6;
+            border: 1px solid var(--border-color);
+            border-top: 4px solid var(--brand-dark-navy);
+            border-radius: 6px;
+            padding: 1.1rem;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .dash-card.accent {
+            border-top-color: var(--brand-terracotta);
+        }
+
+        .dash-card h3 {
+            margin: 0 0 0.4rem 0;
+            font-size: 1.05rem;
+            color: var(--brand-dark-navy);
+        }
+
+        .dash-card p {
+            margin: 0 0 1rem 0;
+            font-size: 0.88rem;
+            color: var(--text-muted);
+        }
+
+        .privacy-badge {
+            background: #EEF4F8;
+            border-left: 4px solid var(--brand-dark-navy);
+            padding: 0.85rem 1rem;
+            border-radius: 6px;
+            font-size: 0.88rem;
+            margin-top: 1.25rem;
+            color: var(--brand-dark-navy);
+        }
+
         /* Filter Controls */
         .filter-controls {
             display: flex;
@@ -322,11 +367,24 @@
             cursor: pointer;
         }
 
+        .category-tag {
+            display: inline-block;
+            font-size: 0.74rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            background: var(--brand-soft-bg);
+            color: var(--brand-dark-navy);
+            padding: 0.2rem 0.55rem;
+            border-radius: 4px;
+            margin-bottom: 0.5rem;
+        }
+
         /* Printable Area Formatting */
         .print-saved-resources { display: none; }
 
         @media print {
-            header, .top-bar, .tab-nav-wrapper, .urgent-bar, #map, .filter-controls, .no-print, .btn { display: none !important; }
+            header, .top-bar, .tab-nav-wrapper, .urgent-bar, #map, .filter-controls, .no-print, .btn, #tab-dashboard { display: none !important; }
             body { background: white; }
             .container { max-width: 100%; padding: 0; }
             .tab-content { display: block !important; margin-bottom: 1.5rem; }
@@ -361,13 +419,13 @@
                     <p>WELLNESS RECOVERY ACTION PLANNING</p>
                 </div>
             </div>
-            <button class="btn-header-cta" onclick="switchTab('toolbox')">Access WRAP Toolkit</button>
+            <button class="btn-header-cta" onclick="switchTab('directory')">Explore Local Support & Directory</button>
         </div>
     </header>
 
     <div class="tab-nav-wrapper">
         <div class="tab-nav">
-            <button class="tab-btn active" data-tab="dashboard" onclick="switchTab('dashboard')">Dashboard</button>
+            <button class="tab-btn active" data-tab="dashboard" onclick="switchTab('dashboard')">Home & About</button>
             <button class="tab-btn" data-tab="directory" onclick="switchTab('directory')">Community Directory & Map</button>
             <button class="tab-btn" data-tab="toolbox" onclick="switchTab('toolbox')">Wellness Toolbox</button>
             <button class="tab-btn" data-tab="stopp" onclick="switchTab('stopp')">STOPP Skill</button>
@@ -391,11 +449,42 @@
             <button class="btn btn-terracotta" onclick="exportPDF()">Print / Save PDF Plan</button>
         </div>
 
-        <!-- DASHBOARD -->
+        <!-- DASHBOARD / HOME -->
         <div id="tab-dashboard" class="tab-content active">
             <div class="wrap-panel">
-                <h2>Welcome to Your Interactive WRAP Toolkit</h2>
-                <p>Use the tabs above to explore local community support or record your personal wellness strategies. Everything you complete is saved locally in your browser and can be printed as a compact PDF at any time.</p>
+                <h2>Why This Tool Exists</h2>
+                <p><strong>IT'S A WRAP</strong> was created by a Senior Peer Supporter with lived experience of navigating mental health challenges and recovery across Cumbria. Paper wellness plans easily get lost in drawers, and finding genuine, grassroots local groups—from Men's Sheds and repair cafés to walking football and peer talking spaces—can feel overwhelming when you are already struggling.</p>
+                <p>This interactive toolkit brings practical self-management skills together with a searchable map of real community connections, putting recovery tools directly in your pocket without clinical jargon or barriers.</p>
+
+                <div class="dashboard-grid">
+                    <div class="dash-card accent">
+                        <div>
+                            <h3>1. Find Local Connection</h3>
+                            <p>Search local groups, workshops, sports, and talking spaces across Cumbria. Star the ones that fit you to include them on your printable plan (<strong id="dashSavedCount">0</strong> currently starred).</p>
+                        </div>
+                        <button class="btn btn-terracotta" onclick="switchTab('directory')">Open Community Directory</button>
+                    </div>
+
+                    <div class="dash-card">
+                        <div>
+                            <h3>2. Build Your Toolbox</h3>
+                            <p>Keep a personal list of everyday habits, grounding techniques, and practical steps that help you stay steady (<strong id="dashToolsCount">0</strong> tools saved).</p>
+                        </div>
+                        <button class="btn btn-primary" onclick="switchTab('toolbox')">Open Wellness Toolbox</button>
+                    </div>
+
+                    <div class="dash-card">
+                        <div>
+                            <h3>3. Grounding & Early Signs</h3>
+                            <p>Use the STOPP skill and Distress Intensity Gauge to spot early warning signs and decide your next step before things escalate.</p>
+                        </div>
+                        <button class="btn btn-outline" onclick="switchTab('fizz')">Open Distress Gauge</button>
+                    </div>
+                </div>
+
+                <div class="privacy-badge">
+                    <strong>100% Private & No Sign-Up Required:</strong> Nothing you type here is sent to a server, database, or NHS system. Your plan is stored strictly on your own device's browser and can be printed or saved as a clean PDF whenever you need it.
+                </div>
             </div>
         </div>
 
@@ -406,28 +495,34 @@
                 
                 <!-- Filter & Search Controls -->
                 <div class="filter-controls no-print">
-                    <div class="filter-group" style="flex: 2; min-width: 250px;">
-                        <label for="searchInput">Search Support (e.g. food bank, football, sheds):</label>
-                        <input type="text" id="searchInput" placeholder="Type to search activities or names..." oninput="filterResources()">
+                    <div class="filter-group" style="flex: 2; min-width: 240px;">
+                        <label for="searchInput">Search Support (e.g. food bank, football, choir):</label>
+                        <input type="text" id="searchInput" placeholder="Type to search activities, towns, or names..." oninput="filterResources()">
                     </div>
                     <div class="filter-group">
-                        <label for="categoryFilter">Filter by Service Type:</label>
+                        <label for="categoryFilter">Filter by Activity / Service Type:</label>
                         <select id="categoryFilter" onchange="filterResources()">
-                            <option value="all">All Services & Groups</option>
-                            <option value="Men's Groups">Men's Groups / Sheds</option>
-                            <option value="Crisis Support">Crisis & Urgent Support</option>
-                            <option value="Social Hubs">Community & Social Hubs</option>
-                            <option value="Peer Support">Peer Support Groups</option>
-                            <option value="Food & Practical">Food Banks & Practical Help</option>
+                            <option value="all">All Activities & Services</option>
+                            <option value="talking">Talking, Crisis & Peer Support</option>
+                            <option value="sheds">Men's Sheds & Workshops</option>
+                            <option value="repair">Repair Cafés & Woodcraft</option>
+                            <option value="allotment">Gardening, Allotments & Care Farms</option>
+                            <option value="fitness">Walking Football, Fitness & Outdoors</option>
+                            <option value="food-housing">Food Banks, Housing & Advice</option>
+                            <option value="arts">Arts, Textiles & Crafts</option>
+                            <option value="music">Choirs & Drumming</option>
+                            <option value="photography">Photography & Camera Clubs</option>
+                            <option value="hobby">Model Railways, Engineering & Games</option>
                         </select>
                     </div>
                     <div class="filter-group">
                         <label for="areaFilter">Filter by Area / Location:</label>
                         <select id="areaFilter" onchange="filterResources()">
                             <option value="all">All Locations</option>
-                            <option value="Carlisle">Carlisle</option>
-                            <option value="West Cumbria">West Cumbria</option>
-                            <option value="Eden">Eden & Penrith</option>
+                            <option value="carlisle">Carlisle</option>
+                            <option value="west">West Cumbria (Workington, Whitehaven, Maryport)</option>
+                            <option value="penrith">Eden & Penrith</option>
+                            <option value="south">South Lakes / Keswick / Ulverston</option>
                         </select>
                     </div>
                 </div>
@@ -541,6 +636,19 @@
         let userTools = [];
         let savedResourceIds = [];
 
+        const categoryLabels = {
+            "talking": "Talking & Peer Support",
+            "sheds": "Men's Sheds & Workshops",
+            "repair": "Repair & Woodcraft",
+            "allotment": "Gardening & Outdoors",
+            "fitness": "Fitness & Sport",
+            "food-housing": "Food, Housing & Advice",
+            "arts": "Arts & Crafts",
+            "music": "Music & Choirs",
+            "photography": "Photography",
+            "hobby": "Hobbies & Games"
+        };
+
         function switchTab(tabId) {
             document.querySelectorAll('.tab-btn').forEach(btn => btn.classList.remove('active'));
             document.querySelectorAll('.tab-content').forEach(content => content.classList.remove('active'));
@@ -553,19 +661,24 @@
 
             if (tabId === 'directory') {
                 setTimeout(() => {
-                    if (!map) initMap(); else map.invalidateSize();
+                    if (!map) {
+                        initMap();
+                    } else {
+                        map.invalidateSize();
+                        filterResources();
+                    }
                 }, 100);
             }
         }
 
         function initMap() {
             if (!map) {
-                map = L.map('map').setView([54.8925, -2.9329], 10);
+                map = L.map('map').setView([54.75, -3.15], 9);
                 L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
-                    attribution: '&copy; OpenStreetMap contributors'
+                    attribution: '© OpenStreetMap contributors'
                 }).addTo(map);
             }
-            renderDirectory(resources);
+            filterResources();
         }
 
         function loadResources() {
@@ -574,12 +687,27 @@
                 .then(data => {
                     resources = data;
                     if (document.getElementById('tab-directory').classList.contains('active')) {
-                        if (!map) initMap(); else renderDirectory(resources);
+                        if (!map) initMap(); else filterResources();
                     }
                 })
                 .catch(err => {
                     console.warn("resources.json missing or formatted incorrectly.", err);
                 });
+        }
+
+        function normalizeCategory(cat) {
+            const c = (cat || '').toLowerCase().trim();
+            if (c === "men's groups") return "sheds";
+            return c;
+        }
+
+        function normalizeArea(area) {
+            const a = (area || '').toLowerCase().trim();
+            if (a.includes('west')) return 'west';
+            if (a.includes('eden') || a.includes('penrith')) return 'penrith';
+            if (a.includes('south') || a.includes('keswick') || a.includes('ulverston')) return 'south';
+            if (a.includes('carlisle')) return 'carlisle';
+            return a;
         }
 
         function filterResources() {
@@ -593,23 +721,30 @@
 
             const filtered = resources.filter(res => {
                 const title = (res.name || res.title || '').toLowerCase();
-                const desc = (res.description || res.details || '').toLowerCase();
-                const areaVal = (res.area || '').toLowerCase();
-                const catVal = (res.category || '').toLowerCase();
-                const locationVal = (res.location || '').toLowerCase();
+                const desc = (res.desc || res.description || res.details || '').toLowerCase();
+                const rawArea = (res.area || '').toLowerCase();
+                const normArea = normalizeArea(res.area);
+                const normCat = normalizeCategory(res.category);
+                const locationVal = (res.location || res.address || '').toLowerCase();
 
                 const matchesSearch = !searchText || 
                     title.includes(searchText) || 
                     desc.includes(searchText) || 
-                    catVal.includes(searchText) || 
-                    areaVal.includes(searchText) ||
+                    normCat.includes(searchText) || 
+                    rawArea.includes(searchText) ||
                     locationVal.includes(searchText);
 
-                const matchesCategory = (selectedCategory === 'all') || (res.category === selectedCategory);
+                const matchesCategory = (selectedCategory === 'all') || (normCat === selectedCategory);
                 
-                // Keep county-wide, national, or universal entries visible across all region selections
-                const isUniversal = areaVal.includes('cumbria wide') || areaVal.includes('national') || areaVal.includes('nationwide') || areaVal.includes('all') || locationVal.includes('county-wide');
-                const matchesArea = (selectedArea === 'all') || isUniversal || areaVal.includes(selectedArea.toLowerCase());
+                const isUniversal = rawArea.includes('online') || 
+                    rawArea.includes('cumbria wide') || 
+                    rawArea.includes('national') || 
+                    rawArea.includes('all') || 
+                    locationVal.includes('county-wide') || 
+                    locationVal.includes('all ca postcodes') ||
+                    locationVal.includes('text shout');
+
+                const matchesArea = (selectedArea === 'all') || isUniversal || (normArea === selectedArea);
 
                 return matchesSearch && matchesCategory && matchesArea;
             });
@@ -619,9 +754,12 @@
 
         function renderDirectory(dataToRender) {
             const grid = document.getElementById('resourceGrid');
+            if (!grid) return;
             grid.innerHTML = '';
 
-            markers.forEach(m => map.removeLayer(m));
+            if (map) {
+                markers.forEach(m => map.removeLayer(m));
+            }
             markers = [];
 
             if (!dataToRender || dataToRender.length === 0) {
@@ -632,12 +770,16 @@
             dataToRender.forEach((res, index) => {
                 const id = res.id || index;
                 const title = res.name || res.title || 'Community Support';
-                const description = res.description || res.details || '';
+                const description = res.desc || res.description || res.details || '';
                 const address = res.address || res.location || 'N/A';
+                const time = res.time || '';
+                const cost = res.cost || '';
                 const phone = res.phone || '';
                 const website = res.website || res.url || res.link || '';
                 const lat = res.lat || res.latitude;
                 const lng = res.lng || res.longitude;
+                const normCat = normalizeCategory(res.category);
+                const catBadge = categoryLabels[normCat] || res.category || '';
                 const isSaved = savedResourceIds.includes(id);
 
                 const card = document.createElement('div');
@@ -649,25 +791,30 @@
 
                 card.innerHTML = `
                     <div>
-                        <label class="resource-checkbox-label no-print">
-                            <input type="checkbox" ${isSaved ? 'checked' : ''} onchange="toggleSaveResource(${id})">
-                            ${isSaved ? '⭐ Added to My WRAP Plan' : '☆ Add to My WRAP Plan'}
-                        </label>
-                        <h3 style="margin-top:0; color: var(--brand-dark-navy);">${title}</h3>
-                        ${description ? `<p style="font-size:0.88rem; color: var(--text-muted);">${description}</p>` : ''}
-                        <p style="font-size:0.85rem; margin-bottom:0.3rem;"><strong>Address:</strong> ${address}</p>
+                        <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:0.5rem; flex-wrap:wrap;">
+                            <label class="resource-checkbox-label no-print">
+                                <input type="checkbox" ${isSaved ? 'checked' : ''} onchange="toggleSaveResource(${id})">
+                                ${isSaved ? '⭐ Added to WRAP Plan' : '☆ Add to WRAP Plan'}
+                            </label>
+                            ${catBadge ? `<span class="category-tag">${catBadge}</span>` : ''}
+                        </div>
+                        <h3 style="margin-top:0.2rem; margin-bottom:0.4rem; color: var(--brand-dark-navy);">${title}</h3>
+                        ${description ? `<p style="font-size:0.88rem; color: var(--text-muted); margin-top:0;">${description}</p>` : ''}
+                        <p style="font-size:0.84rem; margin-bottom:0.25rem;"><strong>Where:</strong> ${address}</p>
+                        ${time ? `<p style="font-size:0.84rem; margin:0 0 0.25rem 0;"><strong>When:</strong> ${time}</p>` : ''}
+                        ${cost ? `<p style="font-size:0.84rem; margin:0 0 0.25rem 0;"><strong>Cost:</strong> ${cost}</p>` : ''}
                     </div>
                     <div style="margin-top: 1rem; display: flex; flex-direction: column; gap: 0.4rem;">
                         ${phone ? `<p style="font-size:0.85rem; margin:0 0 0.4rem 0;"><strong>Phone:</strong> <a href="tel:${phone.replace(/\s+/g, '')}" style="color: var(--brand-terracotta); font-weight:700; text-decoration:none;">${phone}</a></p>` : ''}
                         <div style="display:flex; gap:0.5rem; flex-wrap:wrap;">
-                            <a href="${mapsUrl}" target="_blank" class="btn btn-outline" style="flex:1;">📍 Get Directions</a>
+                            <a href="${mapsUrl}" target="_blank" class="btn btn-outline" style="flex:1;">📍 Directions</a>
                             ${website ? `<a href="${website}" target="_blank" class="btn btn-primary" style="flex:1;">Visit Website</a>` : ''}
                         </div>
                     </div>
                 `;
                 grid.appendChild(card);
 
-                if (lat && lng) {
+                if (map && lat && lng) {
                     const popupContent = `
                         <b>${title}</b><br>
                         ${address}<br>
@@ -690,11 +837,13 @@
                 savedResourceIds.push(id);
             }
             saveWrapData();
+            updateDashboardCounts();
             filterResources(); 
         }
 
         function updateSavedPrintList() {
             const printContainer = document.getElementById('savedResourcesPrintList');
+            if (!printContainer) return;
             printContainer.innerHTML = '';
 
             const savedItems = resources.filter((r, idx) => savedResourceIds.includes(r.id || idx));
@@ -731,6 +880,7 @@
                 userTools.push(input.value.trim());
                 input.value = '';
                 renderTools();
+                updateDashboardCounts();
                 saveWrapData();
             }
         }
@@ -738,6 +888,7 @@
         function removeTool(i) {
             userTools.splice(i, 1);
             renderTools();
+            updateDashboardCounts();
             saveWrapData();
         }
 
@@ -752,6 +903,13 @@
                     </li>
                 `;
             });
+        }
+
+        function updateDashboardCounts() {
+            const savedEl = document.getElementById('dashSavedCount');
+            const toolsEl = document.getElementById('dashToolsCount');
+            if (savedEl) savedEl.innerText = savedResourceIds.length;
+            if (toolsEl) toolsEl.innerText = userTools.length;
         }
 
         function saveWrapData() {
@@ -781,6 +939,7 @@
                 document.getElementById('dailyNeedsText').value = parsed.dailyNeeds || '';
                 renderTools();
             }
+            updateDashboardCounts();
         }
 
         function exportPDF() {
