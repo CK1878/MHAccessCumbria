@@ -3,61 +3,118 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>IT'S A WRAP | Interactive Wellness Recovery Action Plan</title>
-    
+    <title>updrift | Peer-Led Wellbeing & WRAP Planning</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
     <!-- Leaflet OpenStreetMap CSS -->
     <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+    <link rel="stylesheet" href="styles.css" />
 
     <style>
         :root {
-            --brand-dark-navy: #1B2A3A;
-            --brand-sub-nav: #121C27;
+            --brand-dark-teal: #173B43;
+            --brand-mid-teal: #1F4E59;
+            --brand-sub-nav: #102A30;
+            --brand-blue-soft: #56828E;
+            --brand-blue-tint: #EAF1F3;
             --brand-terracotta: #DE6B48;
             --brand-terracotta-hover: #C85937;
-            --brand-soft-bg: #F4F6F8;
-            --card-bg: #FFFFFF;
-            --text-dark: #2B2D42;
-            --text-muted: #6C757D;
-            --border-color: #E2E8F0;
+            --brand-soft-bg: #F6F3EE;
+            --card-bg: #FFFDF9;
+            --text-dark: #253237;
+            --text-muted: #5F6F75;
+            --border-color: #E7DFD3;
         }
 
         * { box-sizing: border-box; }
 
         body {
-            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
             margin: 0;
             padding: 0;
             background-color: var(--brand-soft-bg);
             color: var(--text-dark);
-            line-height: 1.5;
+            line-height: 1.55;
         }
 
         /* Top Bar */
         .top-bar {
             background-color: var(--brand-sub-nav);
-            color: #C5D1DF;
+            color: #C7DCE1;
             font-size: 0.82rem;
-            padding: 0.5rem 1rem;
+            padding: 0.55rem 1rem;
             display: flex;
             justify-content: space-between;
             align-items: center;
             flex-wrap: wrap;
+            gap: 0.5rem;
+        }
+
+        .top-bar-links {
+            display: flex;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 1rem;
         }
 
         .top-bar-links a {
-            color: #C5D1DF;
+            color: #C7DCE1;
             text-decoration: none;
-            margin-left: 1.2rem;
             cursor: pointer;
         }
 
-        .top-bar-links a:hover { color: white; }
+        .top-bar-links a:hover { color: #FFFFFF; }
+
+        /* Top Walkthrough / Tour Banner */
+        .tour-banner {
+            background: var(--brand-blue-tint);
+            border-bottom: 1px solid #D3E2E6;
+            padding: 0.65rem 1rem;
+        }
+
+        .tour-banner-inner {
+            max-width: 1100px;
+            margin: 0 auto;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 0.75rem;
+            flex-wrap: wrap;
+            font-size: 0.86rem;
+            color: var(--brand-dark-teal);
+        }
+
+        .tour-steps {
+            display: flex;
+            gap: 0.4rem;
+            flex-wrap: wrap;
+            align-items: center;
+        }
+
+        .tour-chip {
+            background: #FFFFFF;
+            border: 1px solid #C8D9DF;
+            color: var(--brand-dark-teal);
+            padding: 0.25rem 0.65rem;
+            border-radius: 999px;
+            font-size: 0.78rem;
+            font-weight: 600;
+            cursor: pointer;
+        }
+
+        .tour-chip:hover {
+            border-color: var(--brand-terracotta);
+            color: var(--brand-terracotta);
+        }
 
         /* Header */
         header {
-            background-color: var(--brand-dark-navy);
-            color: white;
-            padding: 1.8rem 1rem;
+            background: linear-gradient(160deg, var(--brand-dark-teal) 0%, var(--brand-mid-teal) 100%);
+            color: #FFFFFF;
+            padding: 2rem 1rem;
             text-align: center;
         }
 
@@ -72,45 +129,48 @@
         .brand-row {
             display: flex;
             align-items: center;
-            gap: 0.75rem;
-            margin-bottom: 0.8rem;
+            gap: 0.85rem;
+            margin-bottom: 0.85rem;
         }
 
-        .brand-logo-arc {
-            width: 38px;
-            height: 38px;
-            border: 4px solid var(--brand-terracotta);
-            border-bottom-color: transparent;
-            border-radius: 50%;
-            transform: rotate(-45deg);
+        .brand-logo-img {
+            width: 48px;
+            height: 48px;
+            object-fit: contain;
+            border-radius: 12px;
+            background: rgba(255, 253, 249, 0.08);
+            padding: 4px;
+        }
+
+        .brand-titles {
+            text-align: left;
         }
 
         .brand-titles h1 {
             margin: 0;
-            font-size: 1.75rem;
-            letter-spacing: 1px;
+            font-size: 1.9rem;
+            letter-spacing: -0.02em;
             font-weight: 800;
-            text-transform: uppercase;
+            line-height: 1.05;
         }
 
         .brand-titles p {
-            margin: 0;
-            font-size: 0.78rem;
-            letter-spacing: 1.2px;
-            color: #A3B8CC;
-            text-transform: uppercase;
+            margin: 0.2rem 0 0;
+            font-size: 0.82rem;
+            letter-spacing: 0.04em;
+            color: #C7DCE1;
         }
 
         .btn-header-cta {
             background-color: var(--brand-terracotta);
-            color: white;
+            color: #FFFFFF;
             border: none;
-            padding: 0.75rem 2.5rem;
-            border-radius: 8px;
+            padding: 0.78rem 2.2rem;
+            border-radius: 12px;
             font-weight: 700;
             font-size: 0.95rem;
             cursor: pointer;
-            margin-top: 0.5rem;
+            margin-top: 0.45rem;
             width: 100%;
             max-width: 480px;
             transition: background 0.2s ease;
@@ -120,7 +180,7 @@
 
         /* Tabs */
         .tab-nav-wrapper {
-            background: #FFFFFF;
+            background: var(--card-bg);
             border-bottom: 1px solid var(--border-color);
             position: sticky;
             top: 0;
@@ -165,18 +225,19 @@
         .tab-content.active { display: block; }
 
         .wrap-panel {
-            background: white;
+            background: var(--card-bg);
             border: 1px solid var(--border-color);
-            border-radius: 8px;
+            border-radius: 16px;
             padding: 1.5rem;
             margin-bottom: 1.5rem;
+            box-shadow: 0 4px 14px rgba(23, 59, 67, 0.05);
         }
 
         .wrap-panel h2 {
             margin-top: 0;
-            color: var(--brand-dark-navy);
+            color: var(--brand-dark-teal);
             font-size: 1.3rem;
-            border-bottom: 2px solid var(--brand-soft-bg);
+            border-bottom: 2px solid var(--brand-blue-tint);
             padding-bottom: 0.5rem;
         }
 
@@ -189,10 +250,10 @@
         }
 
         .dash-card {
-            background: #FAF9F6;
+            background: #FAF6F0;
             border: 1px solid var(--border-color);
-            border-top: 4px solid var(--brand-dark-navy);
-            border-radius: 6px;
+            border-top: 4px solid var(--brand-dark-teal);
+            border-radius: 12px;
             padding: 1.1rem;
             display: flex;
             flex-direction: column;
@@ -206,7 +267,7 @@
         .dash-card h3 {
             margin: 0 0 0.4rem 0;
             font-size: 1.05rem;
-            color: var(--brand-dark-navy);
+            color: var(--brand-dark-teal);
         }
 
         .dash-card p {
@@ -216,13 +277,13 @@
         }
 
         .privacy-badge {
-            background: #EEF4F8;
-            border-left: 4px solid var(--brand-dark-navy);
+            background: var(--brand-blue-tint);
+            border-left: 4px solid var(--brand-blue-soft);
             padding: 0.85rem 1rem;
-            border-radius: 6px;
+            border-radius: 8px;
             font-size: 0.88rem;
             margin-top: 1.25rem;
-            color: var(--brand-dark-navy);
+            color: var(--brand-dark-teal);
         }
 
         /* First-Time Visit Guides */
@@ -234,9 +295,9 @@
         }
 
         .visit-card {
-            background: #FAF9F6;
+            background: #FAF6F0;
             border: 1px solid var(--border-color);
-            border-radius: 8px;
+            border-radius: 12px;
             padding: 1.2rem;
             display: flex;
             flex-direction: column;
@@ -245,7 +306,7 @@
 
         .visit-card h3 {
             margin: 0 0 0.4rem 0;
-            color: var(--brand-dark-navy);
+            color: var(--brand-dark-teal);
             font-size: 1.08rem;
         }
 
@@ -256,9 +317,7 @@
             color: var(--text-dark);
         }
 
-        .visit-points li {
-            margin-bottom: 0.35rem;
-        }
+        .visit-points li { margin-bottom: 0.35rem; }
 
         /* Sensory Grounding Launcher Cards */
         .sensory-grid {
@@ -269,9 +328,9 @@
         }
 
         .sensory-card {
-            background: #FAF9F6;
+            background: #FAF6F0;
             border: 1px solid var(--border-color);
-            border-radius: 8px;
+            border-radius: 12px;
             padding: 1.25rem;
             display: flex;
             flex-direction: column;
@@ -280,7 +339,7 @@
 
         .sensory-card h3 {
             margin: 0 0 0.35rem 0;
-            color: var(--brand-dark-navy);
+            color: var(--brand-dark-teal);
             font-size: 1.1rem;
         }
 
@@ -300,9 +359,7 @@
             flex-direction: column;
         }
 
-        .sensory-modal.active {
-            display: flex;
-        }
+        .sensory-modal.active { display: flex; }
 
         .sensory-modal-bar {
             position: absolute;
@@ -314,8 +371,8 @@
         }
 
         .btn-exit-sensory {
-            background: rgba(20, 30, 42, 0.86);
-            color: #ffffff;
+            background: rgba(16, 42, 48, 0.88);
+            color: #FFFFFF;
             border: 1px solid rgba(255, 255, 255, 0.28);
             padding: 0.65rem 1.15rem;
             border-radius: 999px;
@@ -338,20 +395,18 @@
             display: none;
             position: fixed;
             inset: 0;
-            background: rgba(15, 23, 34, 0.65);
+            background: rgba(16, 42, 48, 0.65);
             z-index: 2500;
             align-items: center;
             justify-content: center;
             padding: 1rem;
         }
 
-        .info-modal.active {
-            display: flex;
-        }
+        .info-modal.active { display: flex; }
 
         .info-modal-box {
-            background: #FFFFFF;
-            border-radius: 8px;
+            background: var(--card-bg);
+            border-radius: 16px;
             max-width: 640px;
             width: 100%;
             max-height: 90vh;
@@ -376,7 +431,7 @@
         .form-field label {
             font-size: 0.8rem;
             font-weight: 700;
-            color: var(--brand-dark-navy);
+            color: var(--brand-dark-teal);
         }
 
         .json-output {
@@ -384,9 +439,9 @@
             min-height: 150px;
             font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
             font-size: 0.8rem;
-            background: #121C27;
+            background: var(--brand-sub-nav);
             color: #E2E8F0;
-            border-radius: 6px;
+            border-radius: 10px;
             padding: 0.75rem;
             margin-top: 0.5rem;
         }
@@ -397,9 +452,9 @@
             gap: 1rem;
             margin-bottom: 0.75rem;
             flex-wrap: wrap;
-            background: #FAF9F6;
+            background: #FAF6F0;
             padding: 0.8rem;
-            border-radius: 6px;
+            border-radius: 12px;
             border: 1px solid var(--border-color);
         }
 
@@ -411,9 +466,9 @@
             gap: 0.65rem;
             margin-bottom: 1rem;
             padding: 0.65rem 0.85rem;
-            background: #FAF9F6;
+            background: #FAF6F0;
             border: 1px solid var(--border-color);
-            border-radius: 6px;
+            border-radius: 12px;
             font-size: 0.85rem;
         }
 
@@ -428,12 +483,12 @@
         .filter-group label {
             font-size: 0.82rem;
             font-weight: 700;
-            color: var(--brand-dark-navy);
+            color: var(--brand-dark-teal);
         }
 
         select, input[type="text"], textarea {
-            border: 1px solid var(--border-color);
-            border-radius: 6px;
+            border: 1px solid #E2D9CB;
+            border-radius: 10px;
             padding: 0.55rem;
             font-family: inherit;
             font-size: 0.9rem;
@@ -444,8 +499,8 @@
         .fizz-slider-container {
             margin: 1.5rem 0;
             padding: 1rem;
-            background: #FAF9F6;
-            border-radius: 8px;
+            background: #FAF6F0;
+            border-radius: 12px;
             border: 1px solid var(--border-color);
         }
 
@@ -460,7 +515,7 @@
         .fizz-readout {
             font-size: 1.1rem;
             font-weight: 700;
-            color: var(--brand-dark-navy);
+            color: var(--brand-dark-teal);
             margin-bottom: 0.5rem;
         }
 
@@ -473,15 +528,15 @@
         }
 
         .stopp-card {
-            background: #FAF9F6;
+            background: #FAF6F0;
             border-left: 4px solid var(--brand-terracotta);
             padding: 1rem;
-            border-radius: 4px;
+            border-radius: 10px;
         }
 
         .stopp-card strong {
             display: block;
-            color: var(--brand-dark-navy);
+            color: var(--brand-dark-teal);
             font-size: 1.1rem;
             margin-bottom: 0.3rem;
         }
@@ -490,7 +545,7 @@
         .btn {
             padding: 0.55rem 0.85rem;
             border: none;
-            border-radius: 6px;
+            border-radius: 10px;
             font-size: 0.85rem;
             cursor: pointer;
             text-decoration: none;
@@ -498,18 +553,21 @@
             display: inline-flex;
             align-items: center;
             justify-content: center;
-            gap: 0.3rem;
+            gap: 0.35rem;
         }
 
-        .btn-primary { background: var(--brand-dark-navy); color: white; }
-        .btn-terracotta { background: var(--brand-terracotta); color: white; }
-        .btn-outline { background: white; border: 1px solid var(--border-color); color: var(--text-dark); }
+        .btn-primary { background: var(--brand-dark-teal); color: #FFFFFF; }
+        .btn-primary:hover { background: var(--brand-mid-teal); }
+        .btn-terracotta { background: var(--brand-terracotta); color: #FFFFFF; }
+        .btn-terracotta:hover { background: var(--brand-terracotta-hover); }
+        .btn-outline { background: #FFFFFF; border: 1px solid var(--border-color); color: var(--text-dark); }
+        .btn-outline:hover { background: var(--brand-blue-tint); }
 
         .urgent-bar {
-            background: #FDF2F0;
+            background: #FDF3EF;
             border-left: 4px solid var(--brand-terracotta);
             padding: 0.9rem 1.2rem;
-            border-radius: 6px;
+            border-radius: 12px;
             margin-bottom: 1.5rem;
             display: flex;
             justify-content: space-between;
@@ -518,17 +576,24 @@
             gap: 0.8rem;
         }
 
-        #map { height: 360px; width: 100%; border-radius: 8px; margin-bottom: 1.5rem; }
+        .crisis-links {
+            display: flex;
+            gap: 0.5rem;
+            flex-wrap: wrap;
+            align-items: center;
+        }
+
+        #map { height: 360px; width: 100%; border-radius: 14px; margin-bottom: 1.5rem; }
         .resource-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 1.25rem; }
-        
-        .card { 
-            background: var(--card-bg); 
-            border: 1px solid var(--border-color); 
-            border-radius: 8px; 
-            padding: 1.25rem; 
-            display: flex; 
-            flex-direction: column; 
-            justify-content: space-between; 
+
+        .card {
+            background: var(--card-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 14px;
+            padding: 1.25rem;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
             position: relative;
         }
 
@@ -554,10 +619,10 @@
             font-weight: 700;
             text-transform: uppercase;
             letter-spacing: 0.5px;
-            background: var(--brand-soft-bg);
-            color: var(--brand-dark-navy);
+            background: var(--brand-blue-tint);
+            color: var(--brand-dark-teal);
             padding: 0.2rem 0.55rem;
-            border-radius: 4px;
+            border-radius: 6px;
             margin-bottom: 0.5rem;
         }
 
@@ -572,17 +637,25 @@
             margin-left: 0.35rem;
         }
 
+        .site-disclaimer {
+            max-width: 1100px;
+            margin: 0 auto 2rem;
+            padding: 0 1rem;
+            font-size: 0.8rem;
+            color: var(--text-muted);
+        }
+
         /* Printable Area Formatting */
         .print-saved-resources { display: none; }
 
         @media print {
-            header, .top-bar, .tab-nav-wrapper, .urgent-bar, #map, .filter-controls, .location-toolbar, .no-print, .btn, #tab-dashboard, #tab-visits, #tab-sensory, .sensory-modal, .info-modal { display: none !important; }
-            body { background: white; }
+            header, .top-bar, .tour-banner, .tab-nav-wrapper, .urgent-bar, #map, .filter-controls, .location-toolbar, .no-print, .btn, #tab-dashboard, #tab-visits, #tab-sensory, .sensory-modal, .info-modal { display: none !important; }
+            body { background: #FFFFFF; }
             .container { max-width: 100%; padding: 0; }
             .tab-content { display: block !important; margin-bottom: 1.5rem; }
             .wrap-panel { border: 1px solid #ccc; page-break-inside: avoid; }
-            .print-header { display: block !important; margin-bottom: 1.5rem; border-bottom: 2px solid var(--brand-dark-navy); padding-bottom: 0.5rem; }
-            
+            .print-header { display: block !important; margin-bottom: 1.5rem; border-bottom: 2px solid var(--brand-dark-teal); padding-bottom: 0.5rem; }
+
             .resource-grid { display: none !important; }
             .print-saved-resources { display: block !important; }
             .print-resource-item { border-bottom: 1px solid #eee; padding: 0.5rem 0; }
@@ -594,22 +667,37 @@
 <body>
 
     <div class="top-bar">
-        <div>• Peer-Designed • Self-Directed • Strengths-Based</div>
+        <div>Independent, peer-led space • Self-directed • Not a clinical or crisis service</div>
         <div class="top-bar-links">
-            <a onclick="switchTab('dashboard')">Home & About</a>
-            <a onclick="switchTab('directory')">Community Directory</a>
+            <a onclick="switchTab('dashboard')">Home</a>
+            <a onclick="switchTab('directory')">Directory</a>
             <a onclick="openSuggestModal()">+ Suggest a Group</a>
-            <a onclick="exportPDF()" style="color: var(--brand-terracotta); font-weight:700;">[Print / Save PDF Plan]</a>
+            <a onclick="openTourBanner()">Tour</a>
+            <a onclick="exportPDF()" style="color: #F4A38A; font-weight:700;">Print / PDF</a>
+        </div>
+    </div>
+
+    <div id="tourBanner" class="tour-banner no-print">
+        <div class="tour-banner-inner">
+            <div>
+                <strong>Quick tour:</strong> Start in the <em>Directory</em> to star groups, keep habits in your <em>Toolbox</em>, or open <em>Calm & Grounding</em> for a zero-pressure reset.
+            </div>
+            <div class="tour-steps">
+                <button type="button" class="tour-chip" onclick="switchTab('directory'); dismissTourBanner();">1. Directory</button>
+                <button type="button" class="tour-chip" onclick="switchTab('toolbox'); dismissTourBanner();">2. Toolbox</button>
+                <button type="button" class="tour-chip" onclick="switchTab('sensory'); dismissTourBanner();">3. Calm Space</button>
+                <button type="button" class="tour-chip" onclick="dismissTourBanner()">Hide</button>
+            </div>
         </div>
     </div>
 
     <header>
         <div class="header-content">
             <div class="brand-row">
-                <div class="brand-logo-arc"></div>
+                <img src="updrift-logo.png" alt="updrift emblem" class="brand-logo-img" onerror="this.style.display='none'">
                 <div class="brand-titles">
-                    <h1>IT'S A WRAP</h1>
-                    <p>WELLNESS RECOVERY ACTION PLANNING</p>
+                    <h1>updrift</h1>
+                    <p>Peer-led wellbeing, WRAP planning & practical calm</p>
                 </div>
             </div>
             <button class="btn-header-cta" onclick="switchTab('directory')">Explore Local Support & Directory</button>
@@ -631,30 +719,33 @@
     <div class="container">
 
         <div class="print-header">
-            <h2>Personal Wellness Recovery Action Plan</h2>
-            <p>Peer Supporter & Self-Directed Plan • Exported: <span id="print-date"></span></p>
+            <h2>updrift — Personal Wellness Recovery Action Plan</h2>
+            <p>Self-Directed Peer Plan • Exported: <span id="print-date"></span></p>
         </div>
 
         <div class="urgent-bar no-print">
             <div>
-                <strong>Need Immediate Urgent Support?</strong> 
-                Call NHS Mental Health Services on <strong>111 (Option 2)</strong> or text <strong>SHOUT</strong> to <strong>85258</strong>.
+                <strong>Need urgent support right now?</strong> updrift is peer-led and not a replacement for crisis care.
             </div>
-            <button class="btn btn-terracotta" onclick="exportPDF()">Print / Save PDF Plan</button>
+            <div class="crisis-links">
+                <a class="btn btn-terracotta" href="sms:85258&body=SHOUT">Text SHOUT to 85258</a>
+                <a class="btn btn-primary" href="tel:111">Call NHS 111</a>
+                <button class="btn btn-outline" onclick="exportPDF()">Print / Save PDF</button>
+            </div>
         </div>
 
         <!-- DASHBOARD / HOME -->
         <div id="tab-dashboard" class="tab-content active">
             <div class="wrap-panel">
-                <h2>Why This Tool Exists</h2>
-                <p><strong>IT'S A WRAP</strong> was created by a Senior Peer Supporter with lived experience of navigating mental health challenges and recovery. Paper wellness plans easily get lost, and finding genuine, grassroots local groups—from Men's Sheds and repair cafés to walking football and peer talking spaces—can feel overwhelming when you are already struggling, especially if you are away from home or visiting an unfamiliar area.</p>
-                <p>This interactive toolkit brings practical self-management skills together with a searchable map of real community connections, putting recovery tools directly in your pocket without clinical jargon or barriers.</p>
+                <h2>Peer-Led, Practical, On Your Terms</h2>
+                <p><strong>updrift</strong> is an independent, peer-led space for WRAP planning, everyday grounding, and finding real community groups—without clinical jargon or passive scripts. Paper plans go missing, and finding grassroots spaces like Men's Sheds, repair cafés, walking groups, or peer hubs can feel heavy when you are already stretched.</p>
+                <p>Everything here is built to support self-direction: map out what helps, keep your bearings, and export a clean copy whenever you want it.</p>
 
                 <div class="dashboard-grid">
                     <div class="dash-card accent">
                         <div>
                             <h3>1. Find Local Connection</h3>
-                            <p>Search local groups, check what is nearest to where you are right now, and star options for your plan (<strong id="dashSavedCount">0</strong> currently starred).</p>
+                            <p>Search groups, check what is nearest right now, and star options for your plan (<strong id="dashSavedCount">0</strong> starred).</p>
                         </div>
                         <button class="btn btn-terracotta" onclick="switchTab('directory')">Open Community Directory</button>
                     </div>
@@ -662,7 +753,7 @@
                     <div class="dash-card">
                         <div>
                             <h3>2. Build Your Toolbox</h3>
-                            <p>Keep a personal list of everyday habits, grounding techniques, and practical steps that help you stay steady (<strong id="dashToolsCount">0</strong> tools saved).</p>
+                            <p>Keep practical habits, resets, and early steps that help you stay steady (<strong id="dashToolsCount">0</strong> tools saved).</p>
                         </div>
                         <button class="btn btn-primary" onclick="switchTab('toolbox')">Open Wellness Toolbox</button>
                     </div>
@@ -670,14 +761,14 @@
                     <div class="dash-card">
                         <div>
                             <h3>3. Grounding & Calm Spaces</h3>
-                            <p>Preview what a first visit looks like or open simple sensory grounding activities when your mind needs a quiet reset.</p>
+                            <p>Preview first visits or open low-pressure sensory spaces when your head needs a quiet break.</p>
                         </div>
                         <button class="btn btn-outline" onclick="switchTab('sensory')">Open Calm & Grounding</button>
                     </div>
                 </div>
 
                 <div class="privacy-badge">
-                    <strong>100% Private & No Sign-Up Required:</strong> Nothing you type here is sent to a server, database, or NHS system. Your plan is stored strictly on your own device's browser and can be printed or saved as a clean PDF whenever you need it.
+                    <strong>Private by default:</strong> No account, no server storage, and no NHS/clinical data link. Your plan stays in your browser until you print or save a PDF.
                 </div>
             </div>
         </div>
@@ -686,8 +777,7 @@
         <div id="tab-directory" class="tab-content">
             <div class="wrap-panel">
                 <h2>Community Directory & Support Map</h2>
-                
-                <!-- Filter & Search Controls -->
+
                 <div class="filter-controls no-print">
                     <div class="filter-group" style="flex: 2; min-width: 240px;">
                         <label for="searchInput">Search Support (e.g. food bank, football, choir):</label>
@@ -724,10 +814,9 @@
                     </div>
                 </div>
 
-                <!-- Live Location & Crowdsource Bar -->
                 <div class="location-toolbar no-print">
                     <div style="display:flex; align-items:center; gap:0.6rem; flex-wrap:wrap;">
-                        <button type="button" id="nearMeBtn" class="btn btn-outline" onclick="useCurrentLocation()">📍 Nearest to Me Now</button>
+                        <button type="button" id="nearMeBtn" class="btn btn-outline" onclick="useCurrentLocation()">Nearest to Me Now</button>
                         <button type="button" id="clearLocationBtn" class="btn btn-outline" style="display:none;" onclick="clearLocationSort()">Clear Distance Sort</button>
                         <span id="locationStatus" style="color: var(--text-muted);">Helpful if you're visiting or unsure which local area covers you.</span>
                     </div>
@@ -738,9 +827,8 @@
 
                 <div class="resource-grid" id="resourceGrid"></div>
 
-                <!-- Print-Only Saved Resources Block -->
                 <div class="print-saved-resources">
-                    <h3 style="border-bottom: 2px solid var(--brand-dark-navy); padding-bottom:0.3rem;">Selected Community Contacts for My Plan</h3>
+                    <h3 style="border-bottom: 2px solid var(--brand-dark-teal); padding-bottom:0.3rem;">Selected Community Contacts for My Plan</h3>
                     <div id="savedResourcesPrintList">
                         <p style="color: var(--text-muted);">No specific community resources starred for this plan.</p>
                     </div>
@@ -752,7 +840,7 @@
         <div id="tab-visits" class="tab-content">
             <div class="wrap-panel">
                 <h2>First-Time Visits: What to Expect</h2>
-                <p>Walking into a new building or group for the first time can bring a spike of anxiety. These quick guides set out what usually happens on arrival so there are fewer surprises.</p>
+                <p>Walking into a new room for the first time can spike anxiety. These quick notes outline what usually happens on arrival.</p>
 
                 <div class="visit-grid">
                     <div class="visit-card">
@@ -760,9 +848,9 @@
                             <span class="category-tag">Workshops & Practical</span>
                             <h3>Men's Sheds & Community Sheds</h3>
                             <ul class="visit-points">
-                                <li><strong>No pressure to chat:</strong> You can sit with a brew, watch, or focus on a small task at your own pace.</li>
-                                <li><strong>No prior skills needed:</strong> Sheds welcome beginners as well as people with hands-on trade or DIY experience.</li>
-                                <li><strong>Easy exit:</strong> You stay for as long or as little as feels comfortable on the day.</li>
+                                <li><strong>No pressure to chat:</strong> Have a brew, watch, or pick up a small task at your own pace.</li>
+                                <li><strong>No prior skills needed:</strong> Beginners are just as welcome as experienced makers.</li>
+                                <li><strong>Easy exit:</strong> Stay for as long or as little as feels right.</li>
                             </ul>
                         </div>
                         <div style="display:flex; gap:0.5rem; flex-wrap:wrap;">
@@ -776,9 +864,9 @@
                             <span class="category-tag">Peer & Wellbeing Hubs</span>
                             <h3>Peer Hubs & Recovery Spaces</h3>
                             <ul class="visit-points">
-                                <li><strong>Welcoming reception:</strong> Greeted by peers or support staff who understand lived experience rather than judging.</li>
-                                <li><strong>Quiet options:</strong> Spaces are set up for calm conversation, information, or simply taking five minutes to breathe.</li>
-                                <li><strong>Bring a friend or supporter:</strong> You do not have to walk in alone if having someone alongside helps.</li>
+                                <li><strong>Welcoming reception:</strong> Greeted by peers who understand lived experience.</li>
+                                <li><strong>Quiet options:</strong> Space for calm conversation, info, or five minutes to breathe.</li>
+                                <li><strong>Bring someone along:</strong> You do not have to walk in alone.</li>
                             </ul>
                         </div>
                         <div style="display:flex; gap:0.5rem; flex-wrap:wrap;">
@@ -791,9 +879,9 @@
                             <span class="category-tag">Low-Pressure Activity</span>
                             <h3>Walking Football, Choirs & Repair Cafés</h3>
                             <ul class="visit-points">
-                                <li><strong>Shared focus:</strong> Doing something with your hands, feet, or voice takes the spotlight off small talk.</li>
-                                <li><strong>Beginner friendly:</strong> Slow pace, no auditions or fitness tests—just turning up to see how it feels.</li>
-                                <li><strong>Tip for first visits:</strong> Arrive a few minutes early or message ahead if you want to know who to look for at the door.</li>
+                                <li><strong>Shared focus:</strong> Hands-on or movement-based tasks take the weight off small talk.</li>
+                                <li><strong>Beginner friendly:</strong> No auditions or fitness tests—just turning up.</li>
+                                <li><strong>Tip:</strong> Arrive a few minutes early or message ahead if you want to know who is at the door.</li>
                             </ul>
                         </div>
                         <div style="display:flex; gap:0.5rem; flex-wrap:wrap;">
@@ -809,7 +897,7 @@
         <div id="tab-toolbox" class="tab-content">
             <div class="wrap-panel">
                 <h2>My Wellness Toolbox</h2>
-                <p>Record simple, safe, and effective actions that help you remain well.</p>
+                <p>Record simple, safe, practical actions that help you keep your footing.</p>
                 <div class="no-print" style="display: flex; gap: 0.5rem; margin-bottom: 1rem;">
                     <input type="text" id="toolInput" placeholder="Add a wellness strategy (e.g. 15 min outdoor walk, espresso break)..." style="flex:1;">
                     <button class="btn btn-primary" onclick="addTool()">Add Tool</button>
@@ -822,7 +910,7 @@
         <div id="tab-stopp" class="tab-content">
             <div class="wrap-panel">
                 <h2>The STOPP Grounding Skill</h2>
-                <p>A simple CBT-based grounding technique to pause, gain perspective, and avoid impulsive actions.</p>
+                <p>A practical grounding sequence to pause, get perspective, and choose your next step.</p>
                 <div class="stopp-grid">
                     <div class="stopp-card">
                         <strong>S - Stop!</strong>
@@ -830,44 +918,44 @@
                     </div>
                     <div class="stopp-card">
                         <strong>T - Take a breath</strong>
-                        <span>Slow down your breathing. Inhale deeply into your belly.</span>
+                        <span>Slow down your breathing. Inhale steadily.</span>
                     </div>
                     <div class="stopp-card">
                         <strong>O - Observe</strong>
-                        <span>What thoughts am I focusing on? What physical sensations do I feel?</span>
+                        <span>What thoughts are loudest? What do you feel physically?</span>
                     </div>
                     <div class="stopp-card">
                         <strong>P - Pull Back</strong>
-                        <span>Put it in perspective. What is the bigger picture here?</span>
+                        <span>Zoom out. What is the wider picture here?</span>
                     </div>
                     <div class="stopp-card">
                         <strong>P - Proceed / Practice</strong>
-                        <span>What is the most helpful thing to do right now for my wellbeing?</span>
+                        <span>What is the most useful next action right now?</span>
                     </div>
                 </div>
             </div>
 
             <div class="wrap-panel">
                 <h2>Distress Intensity Gauge</h2>
-                <p>Track your distress levels and establish personal action steps for early warning signs.</p>
-                
+                <p>Track where things sit today and note your own early signals.</p>
+
                 <div class="fizz-slider-container no-print">
                     <div class="fizz-gauge"></div>
                     <div class="fizz-readout">Current Level: <span id="fizzVal">1</span>/10 - <span id="fizzStatus">Calm & Balanced</span></div>
                     <input type="range" id="fizzRange" min="1" max="10" value="1" style="width:100%" oninput="updateFizz(this.value)">
                     <div style="margin-top: 0.85rem; display: flex; justify-content: flex-end;">
-                        <button class="btn btn-outline" onclick="switchTab('sensory')">Need a quick sensory reset? Open Calm & Grounding →</button>
+                        <button class="btn btn-outline" onclick="switchTab('sensory')">Need a quick reset? Open Calm & Grounding -></button>
                     </div>
                 </div>
 
                 <div style="margin-top: 1rem;">
                     <label style="font-weight:700;">My Personal Early Warning Signs:</label>
-                    <textarea id="fizzSignsText" rows="3" placeholder="e.g. Disrupted sleep, withdrawing from social contact, agitation..." style="width:100%; margin-top:0.4rem;" oninput="saveWrapData()"></textarea>
+                    <textarea id="fizzSignsText" rows="3" placeholder="e.g. Disrupted sleep, withdrawing from contact, agitation..." style="width:100%; margin-top:0.4rem;" oninput="saveWrapData()"></textarea>
                 </div>
 
                 <div style="margin-top: 1rem;">
                     <label style="font-weight:700;">Action Strategy When Distress Rises:</label>
-                    <textarea id="fizzActionText" rows="3" placeholder="e.g. Use 5-4-3-2-1 grounding, contact my peer supporter, take time out..." style="width:100%; margin-top:0.4rem;" oninput="saveWrapData()"></textarea>
+                    <textarea id="fizzActionText" rows="3" placeholder="e.g. 5-4-3-2-1 grounding, reach out to someone trusted, step away..." style="width:100%; margin-top:0.4rem;" oninput="saveWrapData()"></textarea>
                 </div>
             </div>
         </div>
@@ -878,12 +966,12 @@
                 <h2>Daily Maintenance Plan</h2>
                 <div style="margin-bottom: 1rem;">
                     <label style="font-weight: 700;">When I am feeling well, I am:</label>
-                    <textarea id="feelingWellText" rows="3" style="width:100%; margin-top:0.4rem;" placeholder="e.g. Engaged, chatty, organized..." oninput="saveWrapData()"></textarea>
+                    <textarea id="feelingWellText" rows="3" style="width:100%; margin-top:0.4rem;" placeholder="e.g. Engaged, steady, organised..." oninput="saveWrapData()"></textarea>
                 </div>
 
                 <div>
                     <label style="font-weight: 700;">Things I need to do every day to stay well:</label>
-                    <textarea id="dailyNeedsText" rows="4" style="width:100%; margin-top:0.4rem;" placeholder="e.g. Regular meals, 8 hours sleep, time outdoors..." oninput="saveWrapData()"></textarea>
+                    <textarea id="dailyNeedsText" rows="4" style="width:100%; margin-top:0.4rem;" placeholder="e.g. Regular meals, decent sleep, time outside..." oninput="saveWrapData()"></textarea>
                 </div>
             </div>
         </div>
@@ -892,14 +980,14 @@
         <div id="tab-sensory" class="tab-content">
             <div class="wrap-panel">
                 <h2>Calm & Grounding Sensory Space</h2>
-                <p>Simple, low-pressure visual and sound activities designed for mobile or desktop when you want a gentle distraction or grounding break. No timers, scores, or "game over" states.</p>
+                <p>Low-pressure visual and sound spaces for a quiet reset. No timers, scores, or failure states.</p>
 
                 <div class="sensory-grid">
                     <div class="sensory-card">
                         <div>
                             <span class="category-tag">Water & Chimes</span>
                             <h3>Rippling Rain Pond</h3>
-                            <p>Tap water for soft pentatonic chimes, tap stones for warm chords, or toggle gentle rain and fireflies.</p>
+                            <p>Tap water for soft pentatonic chimes, tap stones for warm chords, or toggle rain and fireflies.</p>
                         </div>
                         <button class="btn btn-primary" onclick="openSensoryGame('pond')">Launch Pond Space</button>
                     </div>
@@ -908,7 +996,7 @@
                         <div>
                             <span class="category-tag">Touch & Texture</span>
                             <h3>Zen Sand & Pebble Garden</h3>
-                            <p>Drag across sand with a 3-tine rake or single stylus, move stones into place, and cycle calm sand tones.</p>
+                            <p>Drag across sand with a 3-tine rake or single stylus, move stones, and cycle sand tones.</p>
                         </div>
                         <button class="btn btn-primary" onclick="openSensoryGame('sand')">Launch Sand Garden</button>
                     </div>
@@ -917,7 +1005,7 @@
                         <div>
                             <span class="category-tag">Gentle Float</span>
                             <h3>Glowing Lantern Drift</h3>
-                            <p>Hold to gently lift a paper lantern through twilight skies, gather drifting light sparks, or turn on night breeze.</p>
+                            <p>Hold to lift a lantern through twilight skies, gather sparks, or add a night breeze.</p>
                         </div>
                         <button class="btn btn-primary" onclick="openSensoryGame('lantern')">Launch Lantern Drift</button>
                     </div>
@@ -927,14 +1015,18 @@
 
     </div>
 
+    <div class="site-disclaimer no-print">
+        <strong>updrift</strong> is an independent, peer-led wellbeing and planning resource—not a clinical service, NHS portal, or crisis line. If you are in immediate danger, call 999 or attend A&E.
+    </div>
+
     <!-- Suggest a Group / Peer Triage Helper Modal -->
     <div id="suggestModal" class="info-modal" role="dialog" aria-modal="true" aria-label="Suggest a Resource or Group">
         <div class="info-modal-box">
             <div style="display:flex; justify-content:space-between; align-items:center; gap:0.5rem; border-bottom:1px solid var(--border-color); padding-bottom:0.6rem;">
-                <h3 style="margin:0; color:var(--brand-dark-navy);">Suggest a Local Group or Support Resource</h3>
-                <button type="button" class="btn btn-outline" onclick="closeSuggestModal()">✕ Close</button>
+                <h3 style="margin:0; color:var(--brand-dark-teal);">Suggest a Local Group or Support Resource</h3>
+                <button type="button" class="btn btn-outline" onclick="closeSuggestModal()">Close</button>
             </div>
-            <p style="font-size:0.88rem; color:var(--text-muted); margin-top:0.6rem;">Know a Men's Shed, peer group, walking group, or hub in Cumbria or the North East (like Newcastle, Sunderland, or Northumberland) that should be listed? Fill in what you know below.</p>
+            <p style="font-size:0.88rem; color:var(--text-muted); margin-top:0.6rem;">Know a Men's Shed, peer group, walking group, or hub that should be listed? Fill in what you know below.</p>
 
             <div class="form-grid">
                 <div class="form-field">
@@ -996,7 +1088,7 @@
             </div>
 
             <div style="display:flex; gap:0.6rem; flex-wrap:wrap; margin-top:1rem;">
-                <button type="button" class="btn btn-terracotta" onclick="generateSuggestionJson()">✓ Approve & Generate JSON Entry</button>
+                <button type="button" class="btn btn-terracotta" onclick="generateSuggestionJson()">Approve & Generate JSON Entry</button>
                 <button type="button" class="btn btn-outline" onclick="copySuggestionJson()">Copy JSON</button>
                 <button type="button" class="btn btn-outline" onclick="clearSuggestionForm()">Decline / Clear</button>
             </div>
@@ -1008,12 +1100,12 @@
     <!-- Fullscreen Sensory Overlay -->
     <div id="sensoryModal" class="sensory-modal" role="dialog" aria-modal="true" aria-label="Sensory Grounding Activity">
         <div class="sensory-modal-bar">
-            <button class="btn-exit-sensory" onclick="closeSensoryGame()">✕ Back to WRAP</button>
+            <button class="btn-exit-sensory" onclick="closeSensoryGame()">Back to updrift</button>
         </div>
         <iframe id="sensoryFrame" class="sensory-frame" title="Sensory Grounding Activity"></iframe>
     </div>
 
-    <!-- Embedded Sensory Game Templates -->
+    <!-- Embedded Sensory Game Templates (unchanged) -->
     <template id="tpl-pond">
 <!DOCTYPE html>
 <html lang="en">
@@ -1494,7 +1586,7 @@
         let resources = [];
         let userTools = [];
         let savedResourceIds = [];
-        let userCoords = null; // { lat, lng } when "Nearest to Me Now" is active
+        let userCoords = null;
 
         const categoryLabels = {
             "talking": "Talking & Peer Support",
@@ -1518,6 +1610,18 @@
             "sunderland": { lat: 54.9069, lng: -1.3838, zoom: 11 },
             "northumberland": { lat: 55.2083, lng: -1.9766, zoom: 9 }
         };
+
+        function dismissTourBanner() {
+            const banner = document.getElementById('tourBanner');
+            if (banner) banner.style.display = 'none';
+            localStorage.setItem('updrift_tour_dismissed', '1');
+        }
+
+        function openTourBanner() {
+            const banner = document.getElementById('tourBanner');
+            if (banner) banner.style.display = 'block';
+            localStorage.removeItem('updrift_tour_dismissed');
+        }
 
         function switchTab(tabId) {
             document.querySelectorAll('.tab-btn').forEach(btn => btn.classList.remove('active'));
@@ -1543,9 +1647,7 @@
 
         function openDirectoryCategory(categoryKey) {
             const catSelect = document.getElementById('categoryFilter');
-            if (catSelect) {
-                catSelect.value = categoryKey;
-            }
+            if (catSelect) catSelect.value = categoryKey;
             switchTab('directory');
             filterResources();
         }
@@ -1564,12 +1666,8 @@
         function closeSensoryGame() {
             const modal = document.getElementById('sensoryModal');
             const frame = document.getElementById('sensoryFrame');
-            if (frame) {
-                frame.srcdoc = '';
-            }
-            if (modal) {
-                modal.classList.remove('active');
-            }
+            if (frame) frame.srcdoc = '';
+            if (modal) modal.classList.remove('active');
             document.body.style.overflow = '';
         }
 
@@ -1668,7 +1766,7 @@
 
         function calculateDistanceMiles(lat1, lon1, lat2, lon2) {
             const toRad = deg => deg * (Math.PI / 180);
-            const R = 3958.8; // Earth radius in miles
+            const R = 3958.8;
             const dLat = toRad(lat2 - lat1);
             const dLon = toRad(lon2 - lon1);
             const a =
@@ -1700,12 +1798,10 @@
                     if (!map) initMap();
                     map.setView([userCoords.lat, userCoords.lng], 10);
 
-                    if (userLocationMarker) {
-                        map.removeLayer(userLocationMarker);
-                    }
+                    if (userLocationMarker) map.removeLayer(userLocationMarker);
                     userLocationMarker = L.circleMarker([userCoords.lat, userCoords.lng], {
                         radius: 8,
-                        color: '#1B2A3A',
+                        color: '#173B43',
                         fillColor: '#DE6B48',
                         fillOpacity: 0.9,
                         weight: 2
@@ -1769,21 +1865,21 @@
                     const normCat = normalizeCategory(res.category);
                     const locationVal = (res.location || res.address || '').toLowerCase();
 
-                    const matchesSearch = !searchText || 
-                        title.includes(searchText) || 
-                        desc.includes(searchText) || 
-                        normCat.includes(searchText) || 
+                    const matchesSearch = !searchText ||
+                        title.includes(searchText) ||
+                        desc.includes(searchText) ||
+                        normCat.includes(searchText) ||
                         rawArea.includes(searchText) ||
                         locationVal.includes(searchText);
 
                     const matchesCategory = (selectedCategory === 'all') || (normCat === selectedCategory);
-                    
-                    const isUniversal = rawArea.includes('online') || 
-                        rawArea.includes('cumbria wide') || 
+
+                    const isUniversal = rawArea.includes('online') ||
+                        rawArea.includes('cumbria wide') ||
                         rawArea.includes('north east wide') ||
-                        rawArea.includes('national') || 
-                        rawArea.includes('all') || 
-                        locationVal.includes('county-wide') || 
+                        rawArea.includes('national') ||
+                        rawArea.includes('all') ||
+                        locationVal.includes('county-wide') ||
                         locationVal.includes('all ca postcodes') ||
                         locationVal.includes('text shout');
 
@@ -1837,8 +1933,8 @@
 
                 const card = document.createElement('div');
                 card.className = `card ${isSaved ? 'selected-for-wrap' : ''}`;
-                
-                const mapsUrl = (lat && lng) 
+
+                const mapsUrl = (lat && lng)
                     ? `https://www.google.com/maps/dir/?api=1&destination=${lat},${lng}`
                     : `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(title + ' ' + address)}`;
 
@@ -1847,14 +1943,14 @@
                         <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:0.5rem; flex-wrap:wrap;">
                             <label class="resource-checkbox-label no-print">
                                 <input type="checkbox" ${isSaved ? 'checked' : ''} onchange="toggleSaveResource(${id})">
-                                ${isSaved ? '⭐ Added to WRAP Plan' : '☆ Add to WRAP Plan'}
+                                ${isSaved ? 'Added to Plan' : 'Add to Plan'}
                             </label>
                             <div>
                                 ${catBadge ? `<span class="category-tag">${catBadge}</span>` : ''}
                                 ${distText ? `<span class="distance-pill">${distText}</span>` : ''}
                             </div>
                         </div>
-                        <h3 style="margin-top:0.2rem; margin-bottom:0.4rem; color: var(--brand-dark-navy);">${title}</h3>
+                        <h3 style="margin-top:0.2rem; margin-bottom:0.4rem; color: var(--brand-dark-teal);">${title}</h3>
                         ${description ? `<p style="font-size:0.88rem; color: var(--text-muted); margin-top:0;">${description}</p>` : ''}
                         <p style="font-size:0.84rem; margin-bottom:0.25rem;"><strong>Where:</strong> ${address}</p>
                         ${time ? `<p style="font-size:0.84rem; margin:0 0 0.25rem 0;"><strong>When:</strong> ${time}</p>` : ''}
@@ -1863,7 +1959,7 @@
                     <div style="margin-top: 1rem; display: flex; flex-direction: column; gap: 0.4rem;">
                         ${phone ? `<p style="font-size:0.85rem; margin:0 0 0.4rem 0;"><strong>Phone:</strong> <a href="tel:${phone.replace(/\s+/g, '')}" style="color: var(--brand-terracotta); font-weight:700; text-decoration:none;">${phone}</a></p>` : ''}
                         <div style="display:flex; gap:0.5rem; flex-wrap:wrap;">
-                            <a href="${mapsUrl}" target="_blank" class="btn btn-outline" style="flex:1;">📍 Directions</a>
+                            <a href="${mapsUrl}" target="_blank" class="btn btn-outline" style="flex:1;">Directions</a>
                             ${website ? `<a href="${website}" target="_blank" class="btn btn-primary" style="flex:1;">Visit Website</a>` : ''}
                         </div>
                     </div>
@@ -1887,14 +1983,11 @@
 
         function toggleSaveResource(id) {
             const index = savedResourceIds.indexOf(id);
-            if (index > -1) {
-                savedResourceIds.splice(index, 1);
-            } else {
-                savedResourceIds.push(id);
-            }
+            if (index > -1) savedResourceIds.splice(index, 1);
+            else savedResourceIds.push(id);
             saveWrapData();
             updateDashboardCounts();
-            filterResources(); 
+            filterResources();
         }
 
         function updateSavedPrintList() {
@@ -1903,7 +1996,6 @@
             printContainer.innerHTML = '';
 
             const savedItems = resources.filter((r, idx) => savedResourceIds.includes(r.id || idx));
-
             if (savedItems.length === 0) {
                 printContainer.innerHTML = '<p style="color: var(--text-muted);">No specific community resources starred for this plan.</p>';
                 return;
@@ -1922,8 +2014,8 @@
         function updateFizz(val) {
             document.getElementById('fizzVal').innerText = val;
             const labels = [
-                "Calm & Balanced", "Slightly Unsettled", "Mild Stress", 
-                "Noticeable Tension", "Building Pressure", "High Distress / Agitated", 
+                "Calm & Balanced", "Slightly Unsettled", "Mild Stress",
+                "Noticeable Tension", "Building Pressure", "High Distress / Agitated",
                 "Very Distressed", "Overwhelmed", "Near Crisis", "Crisis Level"
             ];
             document.getElementById('fizzStatus').innerText = labels[val - 1] || "";
@@ -1953,9 +2045,9 @@
             list.innerHTML = '';
             userTools.forEach((tool, i) => {
                 list.innerHTML += `
-                    <li style="background:#FAF9F6; padding:0.6rem 0.8rem; border:1px solid #E2E8F0; border-radius:6px; margin-bottom:0.4rem; display:flex; justify-content:space-between; align-items:center;">
+                    <li style="background:#FAF6F0; padding:0.6rem 0.8rem; border:1px solid #E7DFD3; border-radius:10px; margin-bottom:0.4rem; display:flex; justify-content:space-between; align-items:center;">
                         <span>${tool}</span>
-                        <button class="no-print" onclick="removeTool(${i})" style="background:none; border:none; color:#C53030; cursor:pointer; font-weight:bold;">✕</button>
+                        <button class="no-print" onclick="removeTool(${i})" style="background:none; border:none; color:#C85937; cursor:pointer; font-weight:bold;">Remove</button>
                     </li>
                 `;
             });
@@ -1982,6 +2074,10 @@
         }
 
         function loadWrapData() {
+            if (localStorage.getItem('updrift_tour_dismissed') === '1') {
+                const banner = document.getElementById('tourBanner');
+                if (banner) banner.style.display = 'none';
+            }
             const data = localStorage.getItem('wrap_user_data');
             if (data) {
                 const parsed = JSON.parse(data);
