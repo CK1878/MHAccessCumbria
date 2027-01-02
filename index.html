@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>updrift | Peer-Led Wellbeing & WRAP Planning</title>
+    <title>updrift | Peer-Led Wellbeing &amp; WRAP Planning</title>
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -62,16 +62,26 @@
             display: flex;
             align-items: center;
             flex-wrap: wrap;
-            gap: 1rem;
+            gap: 0.85rem;
         }
 
-        .top-bar-links a {
+        .top-nav-btn {
+            background: none;
+            border: none;
+            padding: 0.15rem 0.25rem;
             color: #C7DCE1;
-            text-decoration: none;
+            font-family: inherit;
+            font-size: 0.82rem;
             cursor: pointer;
+            border-radius: 6px;
         }
 
-        .top-bar-links a:hover { color: #FFFFFF; }
+        .top-nav-btn:hover,
+        .top-nav-btn:focus-visible {
+            color: #FFFFFF;
+            outline: 2px solid var(--brand-terracotta);
+            outline-offset: 2px;
+        }
 
         /* Header */
         header {
@@ -104,9 +114,7 @@
             box-shadow: 0 4px 12px rgba(0, 0, 0, 0.22);
         }
 
-        .brand-titles {
-            text-align: left;
-        }
+        .brand-titles { text-align: left; }
 
         .brand-titles h1 {
             margin: 0;
@@ -222,21 +230,9 @@
             justify-content: space-between;
         }
 
-        .dash-card.accent {
-            border-top-color: var(--brand-terracotta);
-        }
-
-        .dash-card h3 {
-            margin: 0 0 0.4rem 0;
-            font-size: 1.05rem;
-            color: var(--brand-dark-teal);
-        }
-
-        .dash-card p {
-            margin: 0 0 1rem 0;
-            font-size: 0.88rem;
-            color: var(--text-muted);
-        }
+        .dash-card.accent { border-top-color: var(--brand-terracotta); }
+        .dash-card h3 { margin: 0 0 0.4rem 0; font-size: 1.05rem; color: var(--brand-dark-teal); }
+        .dash-card p { margin: 0 0 1rem 0; font-size: 0.88rem; color: var(--text-muted); }
 
         .privacy-badge {
             background: var(--brand-blue-tint);
@@ -249,14 +245,14 @@
         }
 
         /* First-Time Visit Guides */
-        .visit-grid {
+        .visit-grid, .sensory-grid {
             display: grid;
-            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
             gap: 1.25rem;
             margin-top: 1rem;
         }
 
-        .visit-card {
+        .visit-card, .sensory-card {
             background: #FAF6F0;
             border: 1px solid var(--border-color);
             border-radius: 12px;
@@ -266,11 +262,8 @@
             justify-content: space-between;
         }
 
-        .visit-card h3 {
-            margin: 0 0 0.4rem 0;
-            color: var(--brand-dark-teal);
-            font-size: 1.08rem;
-        }
+        .visit-card h3, .sensory-card h3 { margin: 0 0 0.4rem 0; color: var(--brand-dark-teal); font-size: 1.08rem; }
+        .sensory-card p { margin: 0 0 1rem 0; font-size: 0.88rem; color: var(--text-muted); }
 
         .visit-points {
             margin: 0.6rem 0 1rem 0;
@@ -278,38 +271,7 @@
             font-size: 0.88rem;
             color: var(--text-dark);
         }
-
         .visit-points li { margin-bottom: 0.35rem; }
-
-        /* Sensory Grounding Launcher Cards */
-        .sensory-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
-            gap: 1.25rem;
-            margin-top: 1rem;
-        }
-
-        .sensory-card {
-            background: #FAF6F0;
-            border: 1px solid var(--border-color);
-            border-radius: 12px;
-            padding: 1.25rem;
-            display: flex;
-            flex-direction: column;
-            justify-content: space-between;
-        }
-
-        .sensory-card h3 {
-            margin: 0 0 0.35rem 0;
-            color: var(--brand-dark-teal);
-            font-size: 1.1rem;
-        }
-
-        .sensory-card p {
-            margin: 0 0 1rem 0;
-            font-size: 0.88rem;
-            color: var(--text-muted);
-        }
 
         /* Fullscreen Mobile-Safe Sensory Overlay */
         .sensory-modal {
@@ -320,7 +282,6 @@
             z-index: 3000;
             flex-direction: column;
         }
-
         .sensory-modal.active { display: flex; }
 
         .sensory-modal-bar {
@@ -345,12 +306,7 @@
             -webkit-backdrop-filter: blur(8px);
         }
 
-        .sensory-frame {
-            width: 100%;
-            height: 100%;
-            border: none;
-            flex: 1;
-        }
+        .sensory-frame { width: 100%; height: 100%; border: none; flex: 1; }
 
         /* Suggest & Triage Modal */
         .info-modal {
@@ -363,7 +319,6 @@
             justify-content: center;
             padding: 1rem;
         }
-
         .info-modal.active { display: flex; }
 
         .info-modal-box {
@@ -384,17 +339,8 @@
             margin-top: 0.75rem;
         }
 
-        .form-field {
-            display: flex;
-            flex-direction: column;
-            gap: 0.25rem;
-        }
-
-        .form-field label {
-            font-size: 0.8rem;
-            font-weight: 700;
-            color: var(--brand-dark-teal);
-        }
+        .form-field { display: flex; flex-direction: column; gap: 0.25rem; }
+        .form-field label { font-size: 0.8rem; font-weight: 700; color: var(--brand-dark-teal); }
 
         .json-output {
             width: 100%;
@@ -409,9 +355,9 @@
         }
 
         /* Filter Controls & Location Bar */
-        .filter-controls {
+        .filter-controls, .location-toolbar {
             display: flex;
-            gap: 1rem;
+            gap: 0.85rem;
             margin-bottom: 0.75rem;
             flex-wrap: wrap;
             background: #FAF6F0;
@@ -420,33 +366,9 @@
             border: 1px solid var(--border-color);
         }
 
-        .location-toolbar {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            flex-wrap: wrap;
-            gap: 0.65rem;
-            margin-bottom: 1rem;
-            padding: 0.65rem 0.85rem;
-            background: #FAF6F0;
-            border: 1px solid var(--border-color);
-            border-radius: 12px;
-            font-size: 0.85rem;
-        }
-
-        .filter-group {
-            display: flex;
-            flex-direction: column;
-            gap: 0.3rem;
-            flex: 1;
-            min-width: 200px;
-        }
-
-        .filter-group label {
-            font-size: 0.82rem;
-            font-weight: 700;
-            color: var(--brand-dark-teal);
-        }
+        .location-toolbar { justify-content: space-between; align-items: center; margin-bottom: 1rem; font-size: 0.85rem; }
+        .filter-group { display: flex; flex-direction: column; gap: 0.3rem; flex: 1; min-width: 200px; }
+        .filter-group label { font-size: 0.82rem; font-weight: 700; color: var(--brand-dark-teal); }
 
         select, input[type="text"], textarea {
             border: 1px solid #E2D9CB;
@@ -465,7 +387,6 @@
             border-radius: 12px;
             border: 1px solid var(--border-color);
         }
-
         .fizz-gauge {
             width: 100%;
             height: 18px;
@@ -473,35 +394,12 @@
             background: linear-gradient(to right, #4CAF50, #FFEB3B, #FF9800, #F44336);
             margin-bottom: 1rem;
         }
-
-        .fizz-readout {
-            font-size: 1.1rem;
-            font-weight: 700;
-            color: var(--brand-dark-teal);
-            margin-bottom: 0.5rem;
-        }
+        .fizz-readout { font-size: 1.1rem; font-weight: 700; color: var(--brand-dark-teal); margin-bottom: 0.5rem; }
 
         /* STOPP Grid */
-        .stopp-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
-            gap: 1rem;
-            margin-top: 1rem;
-        }
-
-        .stopp-card {
-            background: #FAF6F0;
-            border-left: 4px solid var(--brand-terracotta);
-            padding: 1rem;
-            border-radius: 10px;
-        }
-
-        .stopp-card strong {
-            display: block;
-            color: var(--brand-dark-teal);
-            font-size: 1.1rem;
-            margin-bottom: 0.3rem;
-        }
+        .stopp-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 1rem; margin-top: 1rem; }
+        .stopp-card { background: #FAF6F0; border-left: 4px solid var(--brand-terracotta); padding: 1rem; border-radius: 10px; }
+        .stopp-card strong { display: block; color: var(--brand-dark-teal); font-size: 1.1rem; margin-bottom: 0.3rem; }
 
         /* Buttons & Utility */
         .btn {
@@ -517,7 +415,6 @@
             justify-content: center;
             gap: 0.35rem;
         }
-
         .btn-primary { background: var(--brand-dark-teal); color: #FFFFFF; }
         .btn-primary:hover { background: var(--brand-mid-teal); }
         .btn-terracotta { background: var(--brand-terracotta); color: #FFFFFF; }
@@ -537,13 +434,7 @@
             flex-wrap: wrap;
             gap: 0.8rem;
         }
-
-        .crisis-links {
-            display: flex;
-            gap: 0.5rem;
-            flex-wrap: wrap;
-            align-items: center;
-        }
+        .crisis-links { display: flex; gap: 0.5rem; flex-wrap: wrap; align-items: center; }
 
         #map { height: 360px; width: 100%; border-radius: 14px; margin-bottom: 1.5rem; }
         .resource-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 1.25rem; }
@@ -556,13 +447,8 @@
             display: flex;
             flex-direction: column;
             justify-content: space-between;
-            position: relative;
         }
-
-        .card.selected-for-wrap {
-            border: 2px solid var(--brand-terracotta);
-            background: #FFFDFB;
-        }
+        .card.selected-for-wrap { border: 2px solid var(--brand-terracotta); background: #FFFDFB; }
 
         .resource-checkbox-label {
             display: flex;
@@ -599,6 +485,33 @@
             margin-left: 0.35rem;
         }
 
+        .card-note {
+            font-size: 0.82rem;
+            color: var(--text-muted);
+            background: #FAF6F0;
+            border-left: 3px solid var(--brand-blue-soft);
+            padding: 0.45rem 0.65rem;
+            border-radius: 6px;
+            margin-top: 0.45rem;
+        }
+
+        .support-strip {
+            max-width: 1100px;
+            margin: 0 auto 1rem;
+            padding: 0.9rem 1.2rem;
+            background: var(--card-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 14px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 0.75rem;
+            font-size: 0.88rem;
+        }
+        .support-strip p { margin: 0; color: var(--text-muted); }
+        .support-strip strong { color: var(--brand-dark-teal); }
+
         .site-disclaimer {
             max-width: 1100px;
             margin: 0 auto 2rem;
@@ -608,22 +521,19 @@
         }
 
         /* Printable Area Formatting */
-        .print-saved-resources { display: none; }
+        .print-saved-resources, .print-header { display: none; }
 
         @media print {
-            header, .top-bar, .tab-nav-wrapper, .urgent-bar, #map, .filter-controls, .location-toolbar, .no-print, .btn, #tab-dashboard, #tab-visits, #tab-sensory, .sensory-modal, .info-modal { display: none !important; }
+            header, .top-bar, .tab-nav-wrapper, .urgent-bar, #map, .filter-controls, .location-toolbar, .support-strip, .no-print, .btn, #tab-dashboard, #tab-visits, #tab-sensory, .sensory-modal, .info-modal { display: none !important; }
             body { background: #FFFFFF; }
             .container { max-width: 100%; padding: 0; }
             .tab-content { display: block !important; margin-bottom: 1.5rem; }
             .wrap-panel { border: 1px solid #ccc; page-break-inside: avoid; }
             .print-header { display: block !important; margin-bottom: 1.5rem; border-bottom: 2px solid var(--brand-dark-teal); padding-bottom: 0.5rem; }
-
             .resource-grid { display: none !important; }
             .print-saved-resources { display: block !important; }
             .print-resource-item { border-bottom: 1px solid #eee; padding: 0.5rem 0; }
         }
-
-        .print-header { display: none; }
     </style>
 </head>
 <body>
@@ -631,13 +541,13 @@
     <div class="top-bar no-print">
         <div class="top-bar-inner">
             <div class="top-bar-links">
-                <a onclick="switchTab('dashboard')">Home</a>
-                <a onclick="switchTab('directory')">Directory</a>
-                <a onclick="switchTab('toolbox')">Toolbox</a>
-                <a onclick="openSuggestModal()">+ Suggest a Group</a>
+                <button type="button" class="top-nav-btn" onclick="switchTab('dashboard')">Home</button>
+                <button type="button" class="top-nav-btn" onclick="switchTab('directory')">Directory</button>
+                <button type="button" class="top-nav-btn" onclick="switchTab('toolbox')">Toolbox</button>
+                <button type="button" class="top-nav-btn" onclick="openSuggestModal()">+ Suggest a Group</button>
             </div>
             <div class="top-bar-links">
-                <a onclick="exportPDF()" style="color: #F4A38A; font-weight:700;">Print / PDF</a>
+                <button type="button" class="top-nav-btn" onclick="exportPDF()" style="color: #F4A38A; font-weight:700;">Print / PDF</button>
             </div>
         </div>
     </div>
@@ -657,19 +567,19 @@
                     <p>Peer-led wellbeing, WRAP planning &amp; practical calm</p>
                 </div>
             </div>
-            <button class="btn-header-cta" onclick="switchTab('directory')">Explore Local Support &amp; Directory</button>
+            <button type="button" class="btn-header-cta" onclick="switchTab('directory')">Explore Local Support &amp; Directory</button>
         </div>
     </header>
 
     <div class="tab-nav-wrapper">
         <div class="tab-nav">
-            <button class="tab-btn active" data-tab="dashboard" onclick="switchTab('dashboard')">Home &amp; About</button>
-            <button class="tab-btn" data-tab="directory" onclick="switchTab('directory')">Community Directory &amp; Map</button>
-            <button class="tab-btn" data-tab="visits" onclick="switchTab('visits')">First-Time Visits</button>
-            <button class="tab-btn" data-tab="toolbox" onclick="switchTab('toolbox')">Wellness Toolbox</button>
-            <button class="tab-btn" data-tab="stopp" onclick="switchTab('stopp')">STOPP &amp; Distress Gauge</button>
-            <button class="tab-btn" data-tab="maintenance" onclick="switchTab('maintenance')">Daily Maintenance Plan</button>
-            <button class="tab-btn" data-tab="sensory" onclick="switchTab('sensory')">Calm &amp; Grounding</button>
+            <button type="button" class="tab-btn active" data-tab="dashboard" onclick="switchTab('dashboard')">Home &amp; About</button>
+            <button type="button" class="tab-btn" data-tab="directory" onclick="switchTab('directory')">Community Directory &amp; Map</button>
+            <button type="button" class="tab-btn" data-tab="visits" onclick="switchTab('visits')">First-Time Visits</button>
+            <button type="button" class="tab-btn" data-tab="toolbox" onclick="switchTab('toolbox')">Wellness Toolbox</button>
+            <button type="button" class="tab-btn" data-tab="stopp" onclick="switchTab('stopp')">STOPP &amp; Distress Gauge</button>
+            <button type="button" class="tab-btn" data-tab="maintenance" onclick="switchTab('maintenance')">Daily Maintenance Plan</button>
+            <button type="button" class="tab-btn" data-tab="sensory" onclick="switchTab('sensory')">Calm &amp; Grounding</button>
         </div>
     </div>
 
@@ -686,8 +596,8 @@
             </div>
             <div class="crisis-links">
                 <a class="btn btn-terracotta" href="sms:85258&body=SHOUT">Text SHOUT to 85258</a>
-                <a class="btn btn-primary" href="tel:111">Call NHS 111</a>
-                <button class="btn btn-outline" onclick="exportPDF()">Print / Save PDF</button>
+                <a class="btn btn-primary" href="tel:111">Call NHS 111 (Option 2)</a>
+                <button type="button" class="btn btn-outline" onclick="exportPDF()">Print / Save PDF</button>
             </div>
         </div>
 
@@ -704,7 +614,7 @@
                             <h3>1. Find Local Connection</h3>
                             <p>Search groups, check what is nearest right now, and star options for your plan (<strong id="dashSavedCount">0</strong> starred).</p>
                         </div>
-                        <button class="btn btn-terracotta" onclick="switchTab('directory')">Open Community Directory</button>
+                        <button type="button" class="btn btn-terracotta" onclick="switchTab('directory')">Open Community Directory</button>
                     </div>
 
                     <div class="dash-card">
@@ -712,7 +622,7 @@
                             <h3>2. Build Your Toolbox</h3>
                             <p>Keep practical habits, resets, and early steps that help you stay steady (<strong id="dashToolsCount">0</strong> tools saved).</p>
                         </div>
-                        <button class="btn btn-primary" onclick="switchTab('toolbox')">Open Wellness Toolbox</button>
+                        <button type="button" class="btn btn-primary" onclick="switchTab('toolbox')">Open Wellness Toolbox</button>
                     </div>
 
                     <div class="dash-card">
@@ -720,7 +630,7 @@
                             <h3>3. Grounding &amp; Calm Spaces</h3>
                             <p>Preview first visits or open low-pressure sensory spaces when your head needs a quiet break.</p>
                         </div>
-                        <button class="btn btn-outline" onclick="switchTab('sensory')">Open Calm &amp; Grounding</button>
+                        <button type="button" class="btn btn-outline" onclick="switchTab('sensory')">Open Calm &amp; Grounding</button>
                     </div>
                 </div>
 
@@ -737,7 +647,7 @@
 
                 <div class="filter-controls no-print">
                     <div class="filter-group" style="flex: 2; min-width: 240px;">
-                        <label for="searchInput">Search Support (e.g. food bank, football, choir):</label>
+                        <label for="searchInput">Search Support (e.g. food bank, football, choir, carers):</label>
                         <input type="text" id="searchInput" placeholder="Type to search activities, towns, or names..." oninput="filterResources()">
                     </div>
                     <div class="filter-group">
@@ -745,6 +655,7 @@
                         <select id="categoryFilter" onchange="filterResources()">
                             <option value="all">All Activities &amp; Services</option>
                             <option value="talking">Talking, Crisis &amp; Peer Support</option>
+                            <option value="carers">Carers &amp; Supporting Someone</option>
                             <option value="sheds">Men's Sheds &amp; Workshops</option>
                             <option value="repair">Repair Cafés &amp; Woodcraft</option>
                             <option value="allotment">Gardening, Allotments &amp; Care Farms</option>
@@ -781,7 +692,6 @@
                 </div>
 
                 <div id="map" class="no-print"></div>
-
                 <div class="resource-grid" id="resourceGrid"></div>
 
                 <div class="print-saved-resources">
@@ -811,8 +721,8 @@
                             </ul>
                         </div>
                         <div style="display:flex; gap:0.5rem; flex-wrap:wrap;">
-                            <a href="https://menssheds.org.uk/find-a-shed/" target="_blank" class="btn btn-primary" style="flex:1;">UK Men's Sheds Guide</a>
-                            <button class="btn btn-outline" onclick="openDirectoryCategory('sheds')">View Local Sheds</button>
+                            <a href="https://menssheds.org.uk/find-a-shed/" target="_blank" rel="noopener noreferrer" class="btn btn-primary" style="flex:1;">UK Men's Sheds Guide</a>
+                            <button type="button" class="btn btn-outline" onclick="openDirectoryCategory('sheds')">View Local Sheds</button>
                         </div>
                     </div>
 
@@ -827,7 +737,7 @@
                             </ul>
                         </div>
                         <div style="display:flex; gap:0.5rem; flex-wrap:wrap;">
-                            <button class="btn btn-terracotta" style="flex:1;" onclick="openDirectoryCategory('talking')">View Talking &amp; Peer Support</button>
+                            <button type="button" class="btn btn-terracotta" style="flex:1;" onclick="openDirectoryCategory('talking')">View Talking &amp; Peer Support</button>
                         </div>
                     </div>
 
@@ -842,8 +752,8 @@
                             </ul>
                         </div>
                         <div style="display:flex; gap:0.5rem; flex-wrap:wrap;">
-                            <button class="btn btn-outline" style="flex:1;" onclick="openDirectoryCategory('fitness')">Fitness &amp; Sport</button>
-                            <button class="btn btn-outline" style="flex:1;" onclick="openDirectoryCategory('repair')">Repair &amp; Woodcraft</button>
+                            <button type="button" class="btn btn-outline" style="flex:1;" onclick="openDirectoryCategory('fitness')">Fitness &amp; Sport</button>
+                            <button type="button" class="btn btn-outline" style="flex:1;" onclick="openDirectoryCategory('repair')">Repair &amp; Woodcraft</button>
                         </div>
                     </div>
                 </div>
@@ -857,7 +767,7 @@
                 <p>Record simple, safe, practical actions that help you keep your footing.</p>
                 <div class="no-print" style="display: flex; gap: 0.5rem; margin-bottom: 1rem;">
                     <input type="text" id="toolInput" placeholder="Add a wellness strategy (e.g. 15 min outdoor walk, espresso break)..." style="flex:1;">
-                    <button class="btn btn-primary" onclick="addTool()">Add Tool</button>
+                    <button type="button" class="btn btn-primary" onclick="addTool()">Add Tool</button>
                 </div>
                 <ul id="toolList" style="list-style: none; padding: 0;"></ul>
             </div>
@@ -869,26 +779,11 @@
                 <h2>The STOPP Grounding Skill</h2>
                 <p>A practical grounding sequence to pause, get perspective, and choose your next step.</p>
                 <div class="stopp-grid">
-                    <div class="stopp-card">
-                        <strong>S - Stop!</strong>
-                        <span>Pause immediately. Notice the urge to react.</span>
-                    </div>
-                    <div class="stopp-card">
-                        <strong>T - Take a breath</strong>
-                        <span>Slow down your breathing. Inhale steadily.</span>
-                    </div>
-                    <div class="stopp-card">
-                        <strong>O - Observe</strong>
-                        <span>What thoughts are loudest? What do you feel physically?</span>
-                    </div>
-                    <div class="stopp-card">
-                        <strong>P - Pull Back</strong>
-                        <span>Zoom out. What is the wider picture here?</span>
-                    </div>
-                    <div class="stopp-card">
-                        <strong>P - Proceed / Practice</strong>
-                        <span>What is the most useful next action right now?</span>
-                    </div>
+                    <div class="stopp-card"><strong>S - Stop!</strong><span>Pause immediately. Notice the urge to react.</span></div>
+                    <div class="stopp-card"><strong>T - Take a breath</strong><span>Slow down your breathing. Inhale steadily.</span></div>
+                    <div class="stopp-card"><strong>O - Observe</strong><span>What thoughts are loudest? What do you feel physically?</span></div>
+                    <div class="stopp-card"><strong>P - Pull Back</strong><span>Zoom out. What is the wider picture here?</span></div>
+                    <div class="stopp-card"><strong>P - Proceed / Practice</strong><span>What is the most useful next action right now?</span></div>
                 </div>
             </div>
 
@@ -901,17 +796,17 @@
                     <div class="fizz-readout">Current Level: <span id="fizzVal">1</span>/10 - <span id="fizzStatus">Calm &amp; Balanced</span></div>
                     <input type="range" id="fizzRange" min="1" max="10" value="1" style="width:100%" oninput="updateFizz(this.value)">
                     <div style="margin-top: 0.85rem; display: flex; justify-content: flex-end;">
-                        <button class="btn btn-outline" onclick="switchTab('sensory')">Need a quick reset? Open Calm &amp; Grounding -&gt;</button>
+                        <button type="button" class="btn btn-outline" onclick="switchTab('sensory')">Need a quick reset? Open Calm &amp; Grounding -&gt;</button>
                     </div>
                 </div>
 
                 <div style="margin-top: 1rem;">
-                    <label style="font-weight:700;">My Personal Early Warning Signs:</label>
+                    <label for="fizzSignsText" style="font-weight:700;">My Personal Early Warning Signs:</label>
                     <textarea id="fizzSignsText" rows="3" placeholder="e.g. Disrupted sleep, withdrawing from contact, agitation..." style="width:100%; margin-top:0.4rem;" oninput="saveWrapData()"></textarea>
                 </div>
 
                 <div style="margin-top: 1rem;">
-                    <label style="font-weight:700;">Action Strategy When Distress Rises:</label>
+                    <label for="fizzActionText" style="font-weight:700;">Action Strategy When Distress Rises:</label>
                     <textarea id="fizzActionText" rows="3" placeholder="e.g. 5-4-3-2-1 grounding, reach out to someone trusted, step away..." style="width:100%; margin-top:0.4rem;" oninput="saveWrapData()"></textarea>
                 </div>
             </div>
@@ -922,12 +817,12 @@
             <div class="wrap-panel">
                 <h2>Daily Maintenance Plan</h2>
                 <div style="margin-bottom: 1rem;">
-                    <label style="font-weight: 700;">When I am feeling well, I am:</label>
+                    <label for="feelingWellText" style="font-weight: 700;">When I am feeling well, I am:</label>
                     <textarea id="feelingWellText" rows="3" style="width:100%; margin-top:0.4rem;" placeholder="e.g. Engaged, steady, organised..." oninput="saveWrapData()"></textarea>
                 </div>
 
                 <div>
-                    <label style="font-weight: 700;">Things I need to do every day to stay well:</label>
+                    <label for="dailyNeedsText" style="font-weight: 700;">Things I need to do every day to stay well:</label>
                     <textarea id="dailyNeedsText" rows="4" style="width:100%; margin-top:0.4rem;" placeholder="e.g. Regular meals, decent sleep, time outside..." oninput="saveWrapData()"></textarea>
                 </div>
             </div>
@@ -946,7 +841,7 @@
                             <h3>Rippling Rain Pond</h3>
                             <p>Tap water for soft pentatonic chimes, tap stones for warm chords, or toggle rain and fireflies.</p>
                         </div>
-                        <button class="btn btn-primary" onclick="openSensoryGame('pond')">Launch Pond Space</button>
+                        <button type="button" class="btn btn-primary" onclick="openSensoryGame('pond')">Launch Pond Space</button>
                     </div>
 
                     <div class="sensory-card">
@@ -955,7 +850,7 @@
                             <h3>Zen Sand &amp; Pebble Garden</h3>
                             <p>Drag across sand with a 3-tine rake or single stylus, move stones, and cycle sand tones.</p>
                         </div>
-                        <button class="btn btn-primary" onclick="openSensoryGame('sand')">Launch Sand Garden</button>
+                        <button type="button" class="btn btn-primary" onclick="openSensoryGame('sand')">Launch Sand Garden</button>
                     </div>
 
                     <div class="sensory-card">
@@ -964,12 +859,17 @@
                             <h3>Glowing Lantern Drift</h3>
                             <p>Hold to lift a lantern through twilight skies, gather sparks, or add a night breeze.</p>
                         </div>
-                        <button class="btn btn-primary" onclick="openSensoryGame('lantern')">Launch Lantern Drift</button>
+                        <button type="button" class="btn btn-primary" onclick="openSensoryGame('lantern')">Launch Lantern Drift</button>
                     </div>
                 </div>
             </div>
         </div>
 
+    </div>
+
+    <div class="support-strip no-print">
+        <p><strong>Keep updrift free &amp; independent:</strong> Core tools, WRAP PDFs, and CA listings stay free with zero accounts.</p>
+        <a class="btn btn-outline" href="https://ko-fi.com/updrift" target="_blank" rel="noopener noreferrer">Buy me a coffee on Ko-fi</a>
     </div>
 
     <div class="site-disclaimer no-print">
@@ -1007,6 +907,7 @@
                     <select id="sugCategory">
                         <option value="sheds">Men's Sheds &amp; Workshops</option>
                         <option value="talking">Talking, Crisis &amp; Peer Support</option>
+                        <option value="carers">Carers &amp; Supporting Someone</option>
                         <option value="repair">Repair Cafés &amp; Woodcraft</option>
                         <option value="allotment">Gardening, Allotments &amp; Care Farms</option>
                         <option value="fitness">Walking Football, Fitness &amp; Outdoors</option>
@@ -1044,6 +945,11 @@
                 <textarea id="sugDesc" rows="2" placeholder="Helpful context for someone thinking of going along..."></textarea>
             </div>
 
+            <div class="form-field" style="margin-top:0.75rem;">
+                <label for="sugFirstTimer">First-Timer / Transport Note (Optional)</label>
+                <input type="text" id="sugFirstTimer" placeholder="e.g. Quiet room available; Stagecoach bus stop outside">
+            </div>
+
             <div style="display:flex; gap:0.6rem; flex-wrap:wrap; margin-top:1rem;">
                 <button type="button" class="btn btn-terracotta" onclick="generateSuggestionJson()">Approve &amp; Generate JSON Entry</button>
                 <button type="button" class="btn btn-outline" onclick="copySuggestionJson()">Copy JSON</button>
@@ -1057,7 +963,7 @@
     <!-- Fullscreen Sensory Overlay -->
     <div id="sensoryModal" class="sensory-modal" role="dialog" aria-modal="true" aria-label="Sensory Grounding Activity">
         <div class="sensory-modal-bar">
-            <button class="btn-exit-sensory" onclick="closeSensoryGame()">Back to updrift</button>
+            <button type="button" class="btn-exit-sensory" onclick="closeSensoryGame()">Back to updrift</button>
         </div>
         <iframe id="sensoryFrame" class="sensory-frame" title="Sensory Grounding Activity"></iframe>
     </div>
@@ -1076,6 +982,7 @@
 
         const categoryLabels = {
             "talking": "Talking & Peer Support",
+            "carers": "Carers & Supporters",
             "sheds": "Men's Sheds & Workshops",
             "repair": "Repair & Woodcraft",
             "allotment": "Gardening & Outdoors",
@@ -1097,6 +1004,10 @@
             "northumberland": { lat: 55.2083, lng: -1.9766, zoom: 9 }
         };
 
+        function getResourceId(res, idx) {
+            return res.id ?? idx;
+        }
+
         function switchTab(tabId) {
             document.querySelectorAll('.tab-btn').forEach(btn => btn.classList.remove('active'));
             document.querySelectorAll('.tab-content').forEach(content => content.classList.remove('active'));
@@ -1109,12 +1020,8 @@
 
             if (tabId === 'directory') {
                 setTimeout(() => {
-                    if (!map) {
-                        initMap();
-                    } else {
-                        map.invalidateSize();
-                        filterResources();
-                    }
+                    if (!map) initMap();
+                    else { map.invalidateSize(); filterResources(); }
                 }, 100);
             }
         }
@@ -1130,12 +1037,7 @@
             const modal = document.getElementById('sensoryModal');
             const frame = document.getElementById('sensoryFrame');
             if (!modal || !frame) return;
-
-            const files = {
-                pond: 'pond.html',
-                sand: 'sand.html',
-                lantern: 'lantern.html'
-            };
+            const files = { pond: 'pond.html', sand: 'sand.html', lantern: 'lantern.html' };
             frame.src = files[gameKey] || '';
             modal.classList.add('active');
             document.body.style.overflow = 'hidden';
@@ -1149,15 +1051,8 @@
             document.body.style.overflow = '';
         }
 
-        function openSuggestModal() {
-            const modal = document.getElementById('suggestModal');
-            if (modal) modal.classList.add('active');
-        }
-
-        function closeSuggestModal() {
-            const modal = document.getElementById('suggestModal');
-            if (modal) modal.classList.remove('active');
-        }
+        function openSuggestModal() { document.getElementById('suggestModal')?.classList.add('active'); }
+        function closeSuggestModal() { document.getElementById('suggestModal')?.classList.remove('active'); }
 
         function generateSuggestionJson() {
             const title = document.getElementById('sugTitle').value.trim();
@@ -1165,36 +1060,43 @@
                 alert('Please enter a group or service name first.');
                 return;
             }
+            const category = document.getElementById('sugCategory').value;
+            const firstTimer = document.getElementById('sugFirstTimer').value.trim();
+            const maxId = resources.reduce((max, r, idx) => Math.max(max, Number(getResourceId(r, idx)) || 0), 0);
 
-            const maxId = resources.reduce((max, r, idx) => Math.max(max, Number(r.id) || (idx + 1)), 0);
             const entry = {
                 id: maxId + 1,
-                title: title,
-                category: document.getElementById('sugCategory').value,
+                title,
+                category,
                 area: document.getElementById('sugArea').value,
                 cost: document.getElementById('sugCost').value.trim() || "Free / Check Locally",
+                ...(category === 'carers' ? { audience: "carers" } : {}),
                 desc: document.getElementById('sugDesc').value.trim() || "Community support group suggested by peer network.",
                 time: document.getElementById('sugTime').value.trim() || "Check locally",
                 location: document.getElementById('sugLocation').value.trim() || "Local area",
                 lat: null,
                 lng: null,
                 phone: document.getElementById('sugPhone').value.trim(),
-                link: document.getElementById('sugLink').value.trim()
+                link: document.getElementById('sugLink').value.trim(),
+                ...(firstTimer ? { firstTimerNote: firstTimer } : {})
             };
 
             document.getElementById('sugJsonOutput').value = JSON.stringify(entry, null, 2) + ',';
         }
 
-        function copySuggestionJson() {
+        async function copySuggestionJson() {
             const out = document.getElementById('sugJsonOutput');
             if (!out.value.trim()) return;
-            navigator.clipboard?.writeText(out.value).catch(() => {});
-            out.select();
-            document.execCommand('copy');
+            try {
+                await navigator.clipboard.writeText(out.value);
+            } catch {
+                out.focus();
+                out.select();
+            }
         }
 
         function clearSuggestionForm() {
-            ['sugTitle', 'sugLocation', 'sugTime', 'sugCost', 'sugPhone', 'sugLink', 'sugDesc', 'sugJsonOutput'].forEach(id => {
+            ['sugTitle', 'sugLocation', 'sugTime', 'sugCost', 'sugPhone', 'sugLink', 'sugDesc', 'sugFirstTimer', 'sugJsonOutput'].forEach(id => {
                 const el = document.getElementById(id);
                 if (el) el.value = '';
             });
@@ -1215,13 +1117,12 @@
                 .then(res => res.json())
                 .then(data => {
                     resources = data;
+                    updateSavedPrintList();
                     if (document.getElementById('tab-directory').classList.contains('active')) {
                         if (!map) initMap(); else filterResources();
                     }
                 })
-                .catch(err => {
-                    console.warn("resources.json missing or formatted incorrectly.", err);
-                });
+                .catch(err => console.warn("resources.json missing or formatted incorrectly.", err));
         }
 
         function normalizeCategory(cat) {
@@ -1247,12 +1148,8 @@
             const R = 3958.8;
             const dLat = toRad(lat2 - lat1);
             const dLon = toRad(lon2 - lon1);
-            const a =
-                Math.sin(dLat / 2) * Math.sin(dLat / 2) +
-                Math.cos(toRad(lat1)) * Math.cos(toRad(lat2)) *
-                Math.sin(dLon / 2) * Math.sin(dLon / 2);
-            const c = 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
-            return R * c;
+            const a = Math.sin(dLat / 2) ** 2 + Math.cos(toRad(lat1)) * Math.cos(toRad(lat2)) * Math.sin(dLon / 2) ** 2;
+            return R * (2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a)));
         }
 
         function useCurrentLocation() {
@@ -1268,23 +1165,14 @@
                     userCoords = { lat: pos.coords.latitude, lng: pos.coords.longitude };
                     const areaSelect = document.getElementById('areaFilter');
                     if (areaSelect) areaSelect.value = 'all';
-
-                    const clearBtn = document.getElementById('clearLocationBtn');
-                    if (clearBtn) clearBtn.style.display = 'inline-flex';
+                    document.getElementById('clearLocationBtn').style.display = 'inline-flex';
                     if (statusEl) statusEl.innerText = 'Showing nearest mapped options first (county-wide & crisis support remain available).';
-
                     if (!map) initMap();
                     map.setView([userCoords.lat, userCoords.lng], 10);
-
                     if (userLocationMarker) map.removeLayer(userLocationMarker);
                     userLocationMarker = L.circleMarker([userCoords.lat, userCoords.lng], {
-                        radius: 8,
-                        color: '#173B43',
-                        fillColor: '#DE6B48',
-                        fillOpacity: 0.9,
-                        weight: 2
+                        radius: 8, color: '#173B43', fillColor: '#DE6B48', fillOpacity: 0.9, weight: 2
                     }).addTo(map).bindPopup('Your approximate location');
-
                     filterResources();
                 },
                 () => {
@@ -1296,20 +1184,14 @@
 
         function clearLocationSort() {
             userCoords = null;
-            const clearBtn = document.getElementById('clearLocationBtn');
-            const statusEl = document.getElementById('locationStatus');
-            if (clearBtn) clearBtn.style.display = 'none';
-            if (statusEl) statusEl.innerText = 'Helpful if you\'re visiting or unsure which local area covers you.';
-            if (map && userLocationMarker) {
-                map.removeLayer(userLocationMarker);
-                userLocationMarker = null;
-            }
+            document.getElementById('clearLocationBtn').style.display = 'none';
+            document.getElementById('locationStatus').innerText = "Helpful if you're visiting or unsure which local area covers you.";
+            if (map && userLocationMarker) { map.removeLayer(userLocationMarker); userLocationMarker = null; }
             filterResources();
         }
 
         function onAreaFilterChange() {
-            const areaSelect = document.getElementById('areaFilter');
-            const selectedArea = areaSelect ? areaSelect.value : 'all';
+            const selectedArea = document.getElementById('areaFilter')?.value || 'all';
             if (map && selectedArea !== 'all' && areaCenters[selectedArea]) {
                 const center = areaCenters[selectedArea];
                 map.setView([center.lat, center.lng], center.zoom);
@@ -1318,18 +1200,14 @@
         }
 
         function filterResources() {
-            const searchInputEl = document.getElementById('searchInput');
-            const categoryFilterEl = document.getElementById('categoryFilter');
-            const areaFilterEl = document.getElementById('areaFilter');
-
-            const searchText = searchInputEl ? searchInputEl.value.toLowerCase().trim() : '';
-            const selectedCategory = categoryFilterEl ? categoryFilterEl.value : 'all';
-            const selectedArea = areaFilterEl ? areaFilterEl.value : 'all';
+            const searchText = (document.getElementById('searchInput')?.value || '').toLowerCase().trim();
+            const selectedCategory = document.getElementById('categoryFilter')?.value || 'all';
+            const selectedArea = document.getElementById('areaFilter')?.value || 'all';
 
             const filtered = resources
                 .map((res, idx) => {
-                    const lat = res.lat || res.latitude;
-                    const lng = res.lng || res.longitude;
+                    const lat = res.lat ?? res.latitude;
+                    const lng = res.lng ?? res.longitude;
                     const distance = (userCoords && typeof lat === 'number' && typeof lng === 'number')
                         ? calculateDistanceMiles(userCoords.lat, userCoords.lng, lat, lng)
                         : null;
@@ -1341,40 +1219,24 @@
                     const rawArea = (res.area || '').toLowerCase();
                     const normArea = normalizeArea(res.area);
                     const normCat = normalizeCategory(res.category);
+                    const isCarer = normCat === 'carers' || res.audience === 'carers';
                     const locationVal = (res.location || res.address || '').toLowerCase();
 
-                    const matchesSearch = !searchText ||
-                        title.includes(searchText) ||
-                        desc.includes(searchText) ||
-                        normCat.includes(searchText) ||
-                        rawArea.includes(searchText) ||
-                        locationVal.includes(searchText);
+                    const matchesSearch = !searchText || title.includes(searchText) || desc.includes(searchText) ||
+                        normCat.includes(searchText) || rawArea.includes(searchText) || locationVal.includes(searchText);
+                    const matchesCategory = (selectedCategory === 'all') || (selectedCategory === 'carers' ? isCarer : normCat === selectedCategory);
 
-                    const matchesCategory = (selectedCategory === 'all') || (normCat === selectedCategory);
-
-                    const isUniversal = rawArea.includes('online') ||
-                        rawArea.includes('cumbria wide') ||
-                        rawArea.includes('north east wide') ||
-                        rawArea.includes('national') ||
-                        rawArea.includes('all') ||
-                        locationVal.includes('county-wide') ||
-                        locationVal.includes('all ca postcodes') ||
-                        locationVal.includes('text shout');
-
+                    const isUniversal = rawArea.includes('online') || rawArea.includes('cumbria wide') ||
+                        rawArea.includes('north east wide') || rawArea.includes('national') || rawArea.includes('all') ||
+                        locationVal.includes('county-wide') || locationVal.includes('all ca postcodes') || locationVal.includes('text shout');
                     const matchesArea = (selectedArea === 'all') || isUniversal || (normArea === selectedArea);
 
                     return matchesSearch && matchesCategory && matchesArea;
                 });
 
             if (userCoords) {
-                filtered.sort((a, b) => {
-                    if (a.distance === null && b.distance === null) return 0;
-                    if (a.distance === null) return 1;
-                    if (b.distance === null) return -1;
-                    return a.distance - b.distance;
-                });
+                filtered.sort((a, b) => (a.distance ?? Infinity) - (b.distance ?? Infinity));
             }
-
             renderDirectory(filtered);
         }
 
@@ -1382,19 +1244,16 @@
             const grid = document.getElementById('resourceGrid');
             if (!grid) return;
             grid.innerHTML = '';
-
-            if (map) {
-                markers.forEach(m => map.removeLayer(m));
-            }
+            if (map) markers.forEach(m => map.removeLayer(m));
             markers = [];
 
-            if (!dataToRender || dataToRender.length === 0) {
+            if (!dataToRender?.length) {
                 grid.innerHTML = '<p style="grid-column: 1/-1; color: var(--text-muted);">No matching community resources found for selected filters or search terms.</p>';
                 return;
             }
 
             dataToRender.forEach(({ res, idx, distance }) => {
-                const id = res.id || idx;
+                const id = getResourceId(res, idx);
                 const title = res.name || res.title || 'Community Support';
                 const description = res.desc || res.description || res.details || '';
                 const address = res.address || res.location || 'N/A';
@@ -1402,25 +1261,24 @@
                 const cost = res.cost || '';
                 const phone = res.phone || '';
                 const website = res.website || res.url || res.link || '';
-                const lat = res.lat || res.latitude;
-                const lng = res.lng || res.longitude;
+                const lat = res.lat ?? res.latitude;
+                const lng = res.lng ?? res.longitude;
                 const normCat = normalizeCategory(res.category);
-                const catBadge = categoryLabels[normCat] || res.category || '';
+                const catBadge = (normCat === 'carers' || res.audience === 'carers') ? categoryLabels.carers : (categoryLabels[normCat] || res.category || '');
                 const isSaved = savedResourceIds.includes(id);
                 const distText = (typeof distance === 'number') ? `${distance.toFixed(1)} mi away` : '';
-
-                const card = document.createElement('div');
-                card.className = `card ${isSaved ? 'selected-for-wrap' : ''}`;
 
                 const mapsUrl = (lat && lng)
                     ? `https://www.google.com/maps/dir/?api=1&destination=${lat},${lng}`
                     : `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(title + ' ' + address)}`;
 
+                const card = document.createElement('div');
+                card.className = `card ${isSaved ? 'selected-for-wrap' : ''}`;
                 card.innerHTML = `
                     <div>
                         <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:0.5rem; flex-wrap:wrap;">
                             <label class="resource-checkbox-label no-print">
-                                <input type="checkbox" ${isSaved ? 'checked' : ''} onchange="toggleSaveResource(${id})">
+                                <input type="checkbox" ${isSaved ? 'checked' : ''} onchange="toggleSaveResource(${JSON.stringify(id)})">
                                 ${isSaved ? 'Added to Plan' : 'Add to Plan'}
                             </label>
                             <div>
@@ -1433,29 +1291,24 @@
                         <p style="font-size:0.84rem; margin-bottom:0.25rem;"><strong>Where:</strong> ${address}</p>
                         ${time ? `<p style="font-size:0.84rem; margin:0 0 0.25rem 0;"><strong>When:</strong> ${time}</p>` : ''}
                         ${cost ? `<p style="font-size:0.84rem; margin:0 0 0.25rem 0;"><strong>Cost:</strong> ${cost}</p>` : ''}
+                        ${res.firstTimerNote ? `<div class="card-note"><strong>First visit:</strong> ${res.firstTimerNote}</div>` : ''}
+                        ${res.transportNote ? `<div class="card-note"><strong>Travel:</strong> ${res.transportNote}</div>` : ''}
                     </div>
                     <div style="margin-top: 1rem; display: flex; flex-direction: column; gap: 0.4rem;">
                         ${phone ? `<p style="font-size:0.85rem; margin:0 0 0.4rem 0;"><strong>Phone:</strong> <a href="tel:${phone.replace(/\s+/g, '')}" style="color: var(--brand-terracotta); font-weight:700; text-decoration:none;">${phone}</a></p>` : ''}
                         <div style="display:flex; gap:0.5rem; flex-wrap:wrap;">
-                            <a href="${mapsUrl}" target="_blank" class="btn btn-outline" style="flex:1;">Directions</a>
-                            ${website ? `<a href="${website}" target="_blank" class="btn btn-primary" style="flex:1;">Visit Website</a>` : ''}
+                            <a href="${mapsUrl}" target="_blank" rel="noopener noreferrer" class="btn btn-outline" style="flex:1;">Directions</a>
+                            ${website ? `<a href="${website}" target="_blank" rel="noopener noreferrer" class="btn btn-primary" style="flex:1;">Visit Website</a>` : ''}
                         </div>
                     </div>
                 `;
                 grid.appendChild(card);
 
                 if (map && lat && lng) {
-                    const popupContent = `
-                        <b>${title}</b>${distText ? ` (${distText})` : ''}<br>
-                        ${address}<br>
-                        ${phone ? `Phone: <a href="tel:${phone.replace(/\s+/g, '')}">${phone}</a><br>` : ''}
-                        <a href="${mapsUrl}" target="_blank">Get Directions</a>
-                    `;
-                    const marker = L.marker([lat, lng]).addTo(map).bindPopup(popupContent);
-                    markers.push(marker);
+                    const popupContent = `<b>${title}</b>${distText ? ` (${distText})` : ''}<br>${address}<br>${phone ? `Phone: <a href="tel:${phone.replace(/\s+/g, '')}">${phone}</a><br>` : ''}<a href="${mapsUrl}" target="_blank" rel="noopener noreferrer">Get Directions</a>`;
+                    markers.push(L.marker([lat, lng]).addTo(map).bindPopup(popupContent));
                 }
             });
-
             updateSavedPrintList();
         }
 
@@ -1471,30 +1324,25 @@
         function updateSavedPrintList() {
             const printContainer = document.getElementById('savedResourcesPrintList');
             if (!printContainer) return;
-            printContainer.innerHTML = '';
-
-            const savedItems = resources.filter((r, idx) => savedResourceIds.includes(r.id || idx));
-            if (savedItems.length === 0) {
+            const savedItems = resources.filter((r, idx) => savedResourceIds.includes(getResourceId(r, idx)));
+            if (!savedItems.length) {
                 printContainer.innerHTML = '<p style="color: var(--text-muted);">No specific community resources starred for this plan.</p>';
                 return;
             }
-
-            savedItems.forEach(item => {
-                printContainer.innerHTML += `
-                    <div class="print-resource-item">
-                        <strong>${item.name || item.title}</strong> - ${item.address || item.location || ''}<br>
-                        ${item.phone ? 'Phone: ' + item.phone + ' | ' : ''} ${item.website || item.link || ''}
-                    </div>
-                `;
-            });
+            printContainer.innerHTML = savedItems.map(item => `
+                <div class="print-resource-item">
+                    <strong>${item.name || item.title}</strong> - ${item.address || item.location || ''}<br>
+                    ${item.phone ? 'Phone: ' + item.phone + ' | ' : ''} ${item.website || item.link || ''}
+                </div>
+            `).join('');
         }
 
         function updateFizz(val) {
             document.getElementById('fizzVal').innerText = val;
             const labels = [
-                "Calm & Balanced", "Slightly Unsettled", "Mild Stress",
-                "Noticeable Tension", "Building Pressure", "High Distress / Agitated",
-                "Very Distressed", "Overwhelmed", "Near Crisis", "Crisis Level"
+                "Calm & Balanced", "Slightly Unsettled", "Mild Stress", "Noticeable Tension",
+                "Building Pressure", "High Distress / Agitated", "Very Distressed", "Overwhelmed",
+                "Near Crisis", "Crisis Level"
             ];
             document.getElementById('fizzStatus').innerText = labels[val - 1] || "";
             saveWrapData();
@@ -1520,35 +1368,29 @@
 
         function renderTools() {
             const list = document.getElementById('toolList');
-            list.innerHTML = '';
-            userTools.forEach((tool, i) => {
-                list.innerHTML += `
-                    <li style="background:#FAF6F0; padding:0.6rem 0.8rem; border:1px solid #E7DFD3; border-radius:10px; margin-bottom:0.4rem; display:flex; justify-content:space-between; align-items:center;">
-                        <span>${tool}</span>
-                        <button class="no-print" onclick="removeTool(${i})" style="background:none; border:none; color:#C85937; cursor:pointer; font-weight:bold;">Remove</button>
-                    </li>
-                `;
-            });
+            list.innerHTML = userTools.map((tool, i) => `
+                <li style="background:#FAF6F0; padding:0.6rem 0.8rem; border:1px solid #E7DFD3; border-radius:10px; margin-bottom:0.4rem; display:flex; justify-content:space-between; align-items:center;">
+                    <span>${tool}</span>
+                    <button type="button" class="no-print" onclick="removeTool(${i})" style="background:none; border:none; color:#C85937; cursor:pointer; font-weight:bold;">Remove</button>
+                </li>
+            `).join('');
         }
 
         function updateDashboardCounts() {
-            const savedEl = document.getElementById('dashSavedCount');
-            const toolsEl = document.getElementById('dashToolsCount');
-            if (savedEl) savedEl.innerText = savedResourceIds.length;
-            if (toolsEl) toolsEl.innerText = userTools.length;
+            document.getElementById('dashSavedCount').innerText = savedResourceIds.length;
+            document.getElementById('dashToolsCount').innerText = userTools.length;
         }
 
         function saveWrapData() {
-            const wrapData = {
+            localStorage.setItem('wrap_user_data', JSON.stringify({
                 tools: userTools,
-                savedResourceIds: savedResourceIds,
+                savedResourceIds,
                 fizzLevel: document.getElementById('fizzRange').value,
                 fizzSigns: document.getElementById('fizzSignsText').value,
                 fizzAction: document.getElementById('fizzActionText').value,
                 feelingWell: document.getElementById('feelingWellText').value,
                 dailyNeeds: document.getElementById('dailyNeedsText').value
-            };
-            localStorage.setItem('wrap_user_data', JSON.stringify(wrapData));
+            }));
         }
 
         function loadWrapData() {
