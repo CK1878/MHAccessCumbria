@@ -534,7 +534,20 @@
             .print-saved-resources { display: block !important; }
             .print-resource-item { border-bottom: 1px solid #eee; padding: 0.5rem 0; }
         }
-    </style>
+    
+        /* Optional self-directed discovery questionnaire */
+        .discovery-panel { margin: 1.25rem 0; padding: 1.35rem; border: 1px solid #D8E3E1; border-radius: 14px; background: #F7FAF8; }
+        .discovery-panel h3 { color: var(--brand-dark-teal); margin: 0 0 .45rem; }
+        .discovery-panel p { margin-top: .35rem; }
+        .discovery-options { display: flex; flex-wrap: wrap; gap: .55rem; margin: .8rem 0 1rem; }
+        .discovery-choice { border: 1px solid #9CB5B2; border-radius: 999px; padding: .55rem .9rem; background: #fff; color: var(--brand-dark-teal); cursor: pointer; font: inherit; }
+        .discovery-choice[aria-pressed="true"] { background: var(--brand-dark-teal); color: #fff; border-color: var(--brand-dark-teal); }
+        .discovery-results { margin-top: 1rem; padding-top: .85rem; border-top: 1px solid #D8E3E1; }
+        .discovery-result { display: flex; justify-content: space-between; align-items: center; gap: .75rem; flex-wrap: wrap; padding: .65rem 0; border-bottom: 1px solid #E5ECE9; }
+        .discovery-result:last-child { border-bottom: 0; }
+        .discovery-muted { color: var(--text-muted); font-size: .88rem; }
+        @media (max-width: 600px) { .discovery-panel { padding: 1rem; } .discovery-choice { width: 100%; text-align: left; } }
+</style>
 </head>
 <body>
 
@@ -607,6 +620,49 @@
                 <h2>Peer-Led, Practical, On Your Terms</h2>
                 <p><strong>updrift</strong> is an independent, peer-led space for WRAP planning, everyday grounding, and finding real community groups—without clinical jargon or passive scripts. Paper plans go missing, and finding grassroots spaces like Men's Sheds, repair cafés, walking groups, or peer hubs can feel heavy when you are already stretched.</p>
                 <p>Everything here is built to support self-direction: map out what helps, keep your bearings, and export a clean copy whenever you want it.</p>
+
+                <section class="discovery-panel" aria-labelledby="discoveryHeading">
+                    <h3 id="discoveryHeading">I don't know what I'm looking for</h3>
+                    <p>No problem. You can explore a few possibilities here. Choose anything that sounds appealing today — or skip this and browse the directory instead.</p>
+                    <div class="discovery-question">
+                        <strong>What might you feel like exploring?</strong>
+                        <div class="discovery-options" id="discoveryInterests">
+                            <button type="button" class="discovery-choice" data-value="outdoors" aria-pressed="false">Getting outdoors</button>
+                            <button type="button" class="discovery-choice" data-value="making" aria-pressed="false">Making or fixing things</button>
+                            <button type="button" class="discovery-choice" data-value="learning" aria-pressed="false">Learning or trying something</button>
+                            <button type="button" class="discovery-choice" data-value="meeting" aria-pressed="false">Meeting or being around people</button>
+                            <button type="button" class="discovery-choice" data-value="welcoming" aria-pressed="false">Finding somewhere welcoming to spend time</button>
+                            <button type="button" class="discovery-choice" data-value="useful" aria-pressed="false">Doing something useful</button>
+                            <button type="button" class="discovery-choice" data-value="practical" aria-pressed="false">Finding practical support</button>
+                            <button type="button" class="discovery-choice" data-value="unsure" aria-pressed="false">I'm not sure</button>
+                        </div>
+                    </div>
+                    <div class="discovery-question">
+                        <strong>How would you prefer to spend your time?</strong>
+                        <div class="discovery-options" id="discoveryCompany">
+                            <button type="button" class="discovery-choice" data-value="independent" aria-pressed="false">On my own or independently</button>
+                            <button type="button" class="discovery-choice" data-value="alongside" aria-pressed="false">Alongside others, without much pressure</button>
+                            <button type="button" class="discovery-choice" data-value="group" aria-pressed="false">In a group or social setting</button>
+                            <button type="button" class="discovery-choice" data-value="open" aria-pressed="false">I'm open to anything</button>
+                        </div>
+                    </div>
+                    <div class="discovery-question">
+                        <strong>What sort of commitment sounds right?</strong>
+                        <div class="discovery-options" id="discoveryCommitment">
+                            <button type="button" class="discovery-choice" data-value="dropin" aria-pressed="false">Something I can just turn up to</button>
+                            <button type="button" class="discovery-choice" data-value="occasional" aria-pressed="false">An occasional activity</button>
+                            <button type="button" class="discovery-choice" data-value="regular" aria-pressed="false">Something regular</button>
+                            <button type="button" class="discovery-choice" data-value="online" aria-pressed="false">Online options</button>
+                            <button type="button" class="discovery-choice" data-value="any" aria-pressed="false">No preference</button>
+                        </div>
+                    </div>
+                    <div style="display:flex; gap:.6rem; flex-wrap:wrap; align-items:center;">
+                        <button type="button" class="btn btn-primary" onclick="showDiscoverySuggestions()">Show me some possibilities</button>
+                        <button type="button" class="btn btn-outline" onclick="resetDiscovery()">Clear choices</button>
+                    </div>
+                    <div id="discoveryResults" class="discovery-results" aria-live="polite" hidden></div>
+                    <p class="discovery-muted">This is just a way to explore the directory, not an assessment or a set of recommendations you have to follow. Your choices stay in this page and are not saved or sent anywhere.</p>
+                </section>
 
                 <div class="dashboard-grid">
                     <div class="dash-card accent">
@@ -1110,6 +1166,75 @@
                 }).addTo(map);
             }
             filterResources();
+        }
+
+
+        // The discovery questionnaire is optional and entirely client-side.
+        const discoveryCategoryMap = {
+            outdoors: ['allotment', 'fitness'],
+            making: ['sheds', 'repair', 'hobby', 'arts'],
+            learning: ['hobby', 'arts', 'photography', 'music'],
+            meeting: ['music', 'talking', 'sheds', 'fitness', 'arts'],
+            welcoming: ['talking', 'music', 'allotment'],
+            useful: ['allotment', 'repair', 'sheds', 'arts'],
+            practical: ['food-housing', 'talking'],
+            unsure: ['allotment', 'repair', 'arts', 'music', 'hobby', 'fitness', 'talking', 'food-housing']
+        };
+
+        function getDiscoveryChoices(containerId) {
+            return Array.from(document.querySelectorAll(`#${containerId} .discovery-choice[aria-pressed="true"]`)).map(button => button.dataset.value);
+        }
+
+        document.addEventListener('click', event => {
+            const button = event.target.closest('.discovery-choice');
+            if (!button) return;
+            const group = button.parentElement;
+            const value = button.dataset.value;
+            if (group.id === 'discoveryInterests') {
+                if (value === 'unsure') {
+                    group.querySelectorAll('.discovery-choice').forEach(item => item.setAttribute('aria-pressed', String(item === button && button.getAttribute('aria-pressed') !== 'true')));
+                } else {
+                    group.querySelector('[data-value="unsure"]')?.setAttribute('aria-pressed', 'false');
+                    button.setAttribute('aria-pressed', String(button.getAttribute('aria-pressed') !== 'true'));
+                }
+            } else {
+                group.querySelectorAll('.discovery-choice').forEach(item => item.setAttribute('aria-pressed', String(item === button && button.getAttribute('aria-pressed') !== 'true')));
+            }
+        });
+
+        function showDiscoverySuggestions() {
+            const interests = getDiscoveryChoices('discoveryInterests');
+            const company = getDiscoveryChoices('discoveryCompany')[0] || 'open';
+            const commitment = getDiscoveryChoices('discoveryCommitment')[0] || 'any';
+            const result = document.getElementById('discoveryResults');
+            const categorySet = new Set();
+            interests.forEach(choice => (discoveryCategoryMap[choice] || []).forEach(category => categorySet.add(category)));
+            if (!interests.length) ['allotment', 'repair', 'arts', 'music', 'hobby', 'fitness', 'talking', 'food-housing'].forEach(category => categorySet.add(category));
+            if (company === 'independent') ['allotment', 'hobby', 'photography', 'repair'].forEach(category => categorySet.add(category));
+            if (company === 'group') ['music', 'talking', 'sheds', 'fitness', 'arts'].forEach(category => categorySet.add(category));
+            const categoryNames = {
+                talking: 'Talking & peer support', sheds: "Men's sheds & workshops", repair: 'Repair & woodcraft',
+                allotment: 'Gardening & outdoors', fitness: 'Fitness & sport', 'food-housing': 'Food, housing & advice',
+                arts: 'Arts & crafts', music: 'Music & choirs', photography: 'Photography', hobby: 'Hobbies & games'
+            };
+            const matches = Array.from(categorySet).filter(category => resources.some(resource => normalizeCategory(resource.category) === category || (category === 'talking' && normalizeCategory(resource.category) === 'talking')));
+            let note = 'These are starting points based on the options you selected. You can change the directory filters at any time.';
+            if (commitment === 'dropin') note += ' Check the listing details before travelling, as some groups may ask you to contact them first.';
+            if (commitment === 'online') note += ' The current directory may have limited online listings.';
+            if (!matches.length) {
+                result.innerHTML = `<strong>There aren't matching listings in the current directory yet.</strong><p class="discovery-muted">You can still browse all listings or try a different choice.</p><button type="button" class="btn btn-outline" onclick="openDirectoryCategory('all')">Browse the full directory</button>`;
+            } else {
+                result.innerHTML = `<strong>Some places to start exploring</strong><p class="discovery-muted">${note}</p>` + matches.map(category => `<div class="discovery-result"><span>${categoryNames[category] || category}</span><button type="button" class="btn btn-outline" onclick="openDirectoryCategory('${category}')">Explore this</button></div>`).join('');
+                if (company === 'alongside') result.insertAdjacentHTML('beforeend', '<p class="discovery-muted">You chose options alongside other people without much pressure. Look at the listing descriptions and first-time visit notes to see what feels comfortable.</p>');
+            }
+            result.hidden = false;
+        }
+
+        function resetDiscovery() {
+            document.querySelectorAll('.discovery-choice').forEach(button => button.setAttribute('aria-pressed', 'false'));
+            const result = document.getElementById('discoveryResults');
+            result.hidden = true;
+            result.innerHTML = '';
         }
 
         function loadResources() {
