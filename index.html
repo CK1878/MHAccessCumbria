@@ -284,6 +284,22 @@
         }
         .sensory-modal.active { display: flex; }
 
+        .sensory-status {
+            position: fixed;
+            top: 18px;
+            left: 18px;
+            z-index: 3010;
+            color: #C7DCE1;
+            font-size: 0.88rem;
+            background: rgba(16, 42, 48, 0.88);
+            border: 1px solid rgba(255, 255, 255, 0.22);
+            padding: 0.5rem 0.9rem;
+            border-radius: 999px;
+            display: none;
+            backdrop-filter: blur(8px);
+            -webkit-backdrop-filter: blur(8px);
+        }
+
         .sensory-modal-bar {
             position: absolute;
             bottom: 18px;
@@ -534,7 +550,7 @@
             .print-saved-resources { display: block !important; }
             .print-resource-item { border-bottom: 1px solid #eee; padding: 0.5rem 0; }
         }
-    
+
         /* Optional self-directed discovery questionnaire */
         .discovery-panel { margin: 1.25rem 0; padding: 1.35rem; border: 1px solid #D8E3E1; border-radius: 14px; background: #F7FAF8; }
         .discovery-panel h3 { color: var(--brand-dark-teal); margin: 0 0 .45rem; }
@@ -547,7 +563,7 @@
         .discovery-result:last-child { border-bottom: 0; }
         .discovery-muted { color: var(--text-muted); font-size: .88rem; }
         @media (max-width: 600px) { .discovery-panel { padding: 1rem; } .discovery-choice { width: 100%; text-align: left; } }
-</style>
+    </style>
 </head>
 <body>
 
@@ -1018,6 +1034,7 @@
 
     <!-- Fullscreen Sensory Overlay -->
     <div id="sensoryModal" class="sensory-modal" role="dialog" aria-modal="true" aria-label="Sensory Grounding Activity">
+        <div id="sensoryStatus" class="sensory-status">Loading space...</div>
         <div class="sensory-modal-bar">
             <button type="button" class="btn-exit-sensory" onclick="closeSensoryGame()">Back to updrift</button>
         </div>
@@ -1035,6 +1052,7 @@
         let userTools = [];
         let savedResourceIds = [];
         let userCoords = null;
+        let sensoryLoadTimer = null;
 
         const categoryLabels = {
             "talking": "Talking & Peer Support",
@@ -1058,6 +1076,12 @@
             "newcastle": { lat: 54.9783, lng: -1.6178, zoom: 11 },
             "sunderland": { lat: 54.9069, lng: -1.3838, zoom: 11 },
             "northumberland": { lat: 55.2083, lng: -1.9766, zoom: 9 }
+        };
+
+        const sensoryGameFiles = {
+            pond: 'pond.html',
+            sand: 'sand.html',
+            lantern: 'lantern.html'
         };
 
         function getResourceId(res, idx) {
@@ -1092,17 +1116,51 @@
         function openSensoryGame(gameKey) {
             const modal = document.getElementById('sensoryModal');
             const frame = document.getElementById('sensoryFrame');
-            if (!modal || !frame) return;
-            const files = { pond: 'pond.html', sand: 'sand.html', lantern: 'lantern.html' };
-            frame.src = files[gameKey] || '';
+            const status = document.getElementById('sensoryStatus');
+            const file = sensoryGameFiles[gameKey];
+            if (!modal || !frame || !file) return;
+
+            clearTimeout(sensoryLoadTimer);
             modal.classList.add('active');
             document.body.style.overflow = 'hidden';
+
+            if (status) {
+                status.textContent = 'Loading space...';
+                status.style.display = 'block';
+            }
+
+            frame.onload = () => {
+                clearTimeout(sensoryLoadTimer);
+                if (status) status.style.display = 'none';
+            };
+            frame.onerror = () => {
+                clearTimeout(sensoryLoadTimer);
+                if (status) status.textContent = `Could not load ${file}`;
+            };
+
+            sensoryLoadTimer = setTimeout(() => {
+                if (status && status.style.display !== 'none') {
+                    status.textContent = `Still loading ${file} — check file path if it stays blank.`;
+                }
+            }, 6000);
+
+            frame.src = 'about:blank';
+            requestAnimationFrame(() => {
+                frame.src = file;
+            });
         }
 
         function closeSensoryGame() {
             const modal = document.getElementById('sensoryModal');
             const frame = document.getElementById('sensoryFrame');
-            if (frame) frame.src = '';
+            const status = document.getElementById('sensoryStatus');
+            clearTimeout(sensoryLoadTimer);
+            if (frame) {
+                frame.onload = null;
+                frame.onerror = null;
+                frame.src = 'about:blank';
+            }
+            if (status) status.style.display = 'none';
             if (modal) modal.classList.remove('active');
             document.body.style.overflow = '';
         }
@@ -1168,7 +1226,6 @@
             filterResources();
         }
 
-
         // The discovery questionnaire is optional and entirely client-side.
         const discoveryCategoryMap = {
             outdoors: ['allotment', 'fitness'],
@@ -1217,7 +1274,7 @@
                 allotment: 'Gardening & outdoors', fitness: 'Fitness & sport', 'food-housing': 'Food, housing & advice',
                 arts: 'Arts & crafts', music: 'Music & choirs', photography: 'Photography', hobby: 'Hobbies & games'
             };
-            const matches = Array.from(categorySet).filter(category => resources.some(resource => normalizeCategory(resource.category) === category || (category === 'talking' && normalizeCategory(resource.category) === 'talking')));
+            const matches = Array.from(categorySet).filter(category => resources.some(resource => normalizeCategory(resource.category) === category));
             let note = 'These are starting points based on the options you selected. You can change the directory filters at any time.';
             if (commitment === 'dropin') note += ' Check the listing details before travelling, as some groups may ask you to contact them first.';
             if (commitment === 'online') note += ' The current directory may have limited online listings.';
